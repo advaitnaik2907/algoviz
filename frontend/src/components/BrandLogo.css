@@ -1,0 +1,63 @@
+.algoviz-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  text-decoration: none;
+}
+
+.algoviz-brand-centered {
+  justify-content: center;
+}
+
+.algoviz-brand-mark {
+  flex-shrink: 0;
+  filter: drop-shadow(0 4px 12px rgba(44, 52, 128, 0.45));
+  transition: transform 0.2s ease;
+}
+
+.algoviz-brand:hover .algoviz-brand-mark {
+  transform: translateY(-1px) scale(1.03);
+}
+
+.algoviz-brand .algoviz-brand-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  line-height: 1.1;
+}
+
+.algoviz-brand .algoviz-wordmark {
+  display: inline-flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 4px;
+  margin: 0;
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.6px;
+  color: #ffffff;
+  white-space: nowrap;
+}
+
+.algoviz-brand .algoviz-wordmark-badge {
+  display: inline-block;
+  margin: 0;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: #2c3480;
+  color: #ffffff;
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: -0.3px;
+  line-height: 1.15;
+}
+
+.algoviz-brand .algoviz-brand-subtitle {
+  display: block;
+  margin-top: 4px;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.4px;
+  color: #a3a3a3;
+  white-space: nowrap;
+}

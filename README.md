@@ -1,19 +1,21 @@
-# AlgoViz — Algorithm Visualizer
+# AlgoViz — Data Structures & Algorithms Visualizer
 
-AlgoViz is a full-stack web application for **learning algorithms visually**. Users watch sorting and searching algorithms run step by step, read a short lesson for each algorithm, take a quiz, and track their progress on a personal dashboard.
+AlgoViz is a full-stack web application for **learning data structures and algorithms visually**. Users explore interactive data structure operations and step-by-step algorithms alongside synchronized live code, concept lessons, quizzes, and a personal progress dashboard.
 
 ## Features
 
-- **Algorithm Visualizer** — animated, step-by-step visualization with speed control and a colour legend
-- **8 algorithms**
-  - Sorting: Bubble Sort, Selection Sort, Insertion Sort, Merge Sort, Quick Sort, Heap Sort
-  - Searching: Linear Search, Binary Search
-- **Learn pages** — explanation, complexity and key ideas for every algorithm
-- **Quizzes** — 8 quizzes with 80 questions in total, automatic scoring, saved attempts and a quiz library showing your best score
-- **Quiz history** — every attempt you have made
-- **Progress and Dashboard** — personal statistics based on your quiz attempts
+- **Two Learning Tracks** — dedicated **Data Structures** (45 Core & Advanced topics) and **Algorithms** (40 interactive algorithms across 12 families) studios
+- **Core & Advanced Data Structures (45 topics)**
+  - Arrays & Matrices, Linked Lists (Singly, Doubly, Circular, Floyd's Cycle Detection), Stacks (LIFO, Monotonic, Min/Max, Expression Parsing), Queues & Deques (Simple, Circular, Monotonic Deque), Hashing (Separate Chaining, Open Addressing, Rehashing)
+  - Trees & Heaps (Binary Tree, Traversals, BST, Min/Max Heap, Top-K), Graphs (Representations, BFS, DFS, Topological Sort)
+  - Advanced DS: AVL, Red-Black, Splay, Treap, B-Tree / B+ Tree, 2-3 Tree, Trie, Radix Tree, Suffix Array + LCP, Aho-Corasick, Segment Tree (+ Lazy), Fenwick Tree, Sparse Table, Persistent Segment Tree, Interval Tree, Sqrt Decomposition, DSU, HLD / Centroid, Euler Tour / Link-Cut, Quadtree / Octree, k-d Tree, R-Tree, Skip List, Bloom Filter, Count-Min Sketch & HyperLogLog, LRU/LFU Cache, Consistent Hashing, Binomial / Fibonacci / Pairing Heaps
+- **Algorithms (40 topics across 12 families)**
+  - Sorting, Searching, Divide & Conquer, Recursion & Backtracking (N-Queens, Maze, Sudoku), Greedy, Dynamic Programming (Kadane, 0/1 Knapsack, LCS, LIS, Edit Distance, Coin Change), Graph Algorithms (Dijkstra, Bellman-Ford, Floyd-Warshall, Kruskal, Prim, Tarjan, Edmonds-Karp), String Matching (KMP, Rabin-Karp, Z-Algorithm, Manacher), Tree/Range (Binary Lifting, Mo's), Math & Bits (Sieve, Euclidean GCD, Bit Tricks), Computational Geometry (Convex Hull, Line Sweep), and AI Search (A*, Fisher-Yates)
+- **Unified Topic Studio** — interactive visualization + synchronized live code panel + explanation, complexity, and examples on one page
+- **Quizzes** — 31 seeded quizzes covering data structures and algorithms, automatic scoring, saved attempts, and best scores
+- **Quiz history, Progress & Dashboard** — personal statistics and attempt history
 - **Authentication** — sign up, log in and log out with JWT; quiz, progress and dashboard pages are protected
-- **Dark theme** and a responsive layout
+- **Black, White & Cobalt Blue Deep theme** and responsive layout
 
 ## Technology Stack
 
@@ -86,7 +88,7 @@ Requires [Docker Desktop](https://www.docker.com/products/docker-desktop/).
    ```bash
    docker compose up --build
    ```
-3. Open **http://localhost:3000** and create an account.
+3. Open **http://localhost:3002** and create an account.
 
 Stop with `Ctrl + C`, then `docker compose down`.
 
@@ -140,11 +142,9 @@ Real `.env` files are listed in `.gitignore` and must never be committed.
 
 ## Future Scope
 
-- More algorithms (graph algorithms, dynamic programming)
-- Code view that highlights the running line
 - Leaderboards and achievements
-- Light theme
-- Automated tests for the API and the frontend
+- Light theme toggle
+- Expanded end-to-end integration tests for the API and frontend
 
 ## Conclusion
 

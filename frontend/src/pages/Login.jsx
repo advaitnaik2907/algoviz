@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { Link, Navigate, useLocation, useNavigate } from "react-router-dom";
-import { isLoggedIn, saveSession } from "../utils/auth";
+import { extractErrorMessage, isLoggedIn, saveSession } from "../utils/auth";
 import { API_BASE_URL } from "../config";
+import BrandLogo from "../components/BrandLogo";
 import "./Login.css";
 
 function Login() {
@@ -39,8 +40,11 @@ function Login() {
       );
 
       if (!response.ok) {
-        const message = await response.text();
-        throw new Error(message || "Invalid email or password");
+        const message = await extractErrorMessage(
+          response,
+          "Invalid email or password"
+        );
+        throw new Error(message);
       }
 
       const data = await response.json();
@@ -70,6 +74,9 @@ function Login() {
       <div className="auth-card">
 
         <div className="auth-header">
+          <div style={{ marginBottom: "18px" }}>
+            <BrandLogo size={38} centered />
+          </div>
           <h1>Welcome Back</h1>
           <p>Login to continue learning algorithms</p>
         </div>

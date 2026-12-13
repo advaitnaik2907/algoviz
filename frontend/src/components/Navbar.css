@@ -12,7 +12,7 @@
 
   padding: 0 40px;
 
-  background: #0b1020;
+  background: #000000;
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 
   box-sizing: border-box;
@@ -27,16 +27,8 @@
 
 .learn-logo {
   text-decoration: none;
-
-  font-size: 25px;
-  font-weight: 800;
-  letter-spacing: -0.5px;
-
-  color: #ffffff;
-}
-
-.learn-logo span {
-  color: #6c63ff;
+  display: inline-flex;
+  align-items: center;
 }
 
 /* =========================================================
@@ -54,7 +46,7 @@
 
   padding: 10px 15px;
 
-  color: #aeb6cc;
+  color: #e5e5e5;
   text-decoration: none;
 
   font-size: 14px;
@@ -74,7 +66,7 @@
 
 .learn-navbar nav a.active {
   color: #ffffff;
-  background: rgba(108, 99, 255, 0.14);
+  background: #2c3480;
 }
 
 /* =========================================================
@@ -88,7 +80,7 @@
 }
 
 .learn-nav-user {
-  color: #aeb6cc;
+  color: #e5e5e5;
   font-size: 14px;
   font-weight: 500;
 
@@ -103,8 +95,8 @@
   padding: 8px 16px;
 
   color: #ffffff;
-  background: rgba(108, 99, 255, 0.14);
-  border: 1px solid rgba(108, 99, 255, 0.45);
+  background: #2c3480;
+  border: 1px solid #4d58c4;
   border-radius: 8px;
 
   font-family: inherit;
@@ -121,8 +113,8 @@
 
 .learn-nav-logout:hover,
 .learn-nav-login:hover {
-  background: rgba(108, 99, 255, 0.3);
-  border-color: #6c63ff;
+  background: rgba(44, 52, 128, 0.3);
+  border-color: #2c3480;
 }
 
 @media (max-width: 900px) {

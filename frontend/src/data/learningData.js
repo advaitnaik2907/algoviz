@@ -239,6 +239,191 @@ const learningData = {
       "Has O(log n) time complexity.",
     ],
   },
+
+  countingSort: {
+    title: "Counting Sort",
+    overview:
+      "Counting Sort sorts non-negative integers in linear O(n + k) time by counting occurrences of each value instead of comparing elements.",
+    howItWorks: [
+      "Find the maximum value k and allocate a frequency array of size k + 1.",
+      "Count how many times each value appears in the input array.",
+      "Write each value back into the array according to its stored frequency.",
+    ],
+    example: {
+      input: "[4, 2, 2, 8, 3, 3, 1]",
+      output: "[1, 2, 2, 3, 3, 4, 8]",
+    },
+    keyPoints: [
+      "Breaks the Ω(n log n) comparison sorting lower bound.",
+      "Only practical when value range k is not dramatically larger than n.",
+      "Used as the stable subroutine inside Radix Sort.",
+    ],
+  },
+
+  radixSort: {
+    title: "Radix Sort (LSD)",
+    overview:
+      "Radix Sort sorts integers digit-by-digit from least significant to most significant digit using a stable counting pass per digit.",
+    howItWorks: [
+      "Start with exp = 1 (ones place) and group numbers by digit (arr[i] / exp) % 10.",
+      "Perform a stable counting-sort pass so earlier digit ordering is preserved.",
+      "Multiply exp by 10 and repeat until no digits remain.",
+    ],
+    example: {
+      input: "[170, 45, 75, 90, 802, 24]",
+      output: "[24, 45, 75, 90, 170, 802]",
+    },
+    keyPoints: [
+      "Runs in O(d · (n + 10)) linear time for fixed-width integers.",
+      "Stability on each digit pass is mandatory for correctness.",
+    ],
+  },
+
+  shellSort: {
+    title: "Shell Sort",
+    overview:
+      "Shell Sort improves Insertion Sort by comparing elements separated by a gap sequence that shrinks down to 1.",
+    howItWorks: [
+      "Start with gap = floor(n / 2).",
+      "Run gapped Insertion Sort across elements spaced gap apart.",
+      "Halve gap until gap === 1 (at which point the array is nearly sorted).",
+    ],
+    example: {
+      input: "[12, 34, 54, 2, 3]",
+      output: "[2, 3, 12, 34, 54]",
+    },
+    keyPoints: [
+      "Moves far-out-of-place elements quickly in early passes.",
+      "In-place with O(1) extra memory.",
+    ],
+  },
+
+  cocktailSort: {
+    title: "Cocktail Shaker Sort",
+    overview:
+      "Cocktail Shaker Sort runs Bubble Sort in alternating forward and backward passes to clear small 'turtle' elements at the tail.",
+    howItWorks: [
+      "Sweep left-to-right bubbling the largest element to the end.",
+      "Sweep right-to-left bubbling the smallest element to the front.",
+      "Shrink both bounds until no swaps occur.",
+    ],
+    example: {
+      input: "[5, 1, 4, 2, 8, 0, 2]",
+      output: "[0, 1, 2, 2, 4, 5, 8]",
+    },
+    keyPoints: [
+      "Fixes Bubble Sort's slow movement of small items near the end.",
+      "Still O(n²) worst case.",
+    ],
+  },
+
+  jumpSearch: {
+    title: "Jump Search",
+    overview:
+      "Jump Search checks sorted array elements in fixed blocks of size √n, then scans linearly within the candidate block.",
+    howItWorks: [
+      "Jump ahead by step = floor(sqrt(n)) while arr[step - 1] < target.",
+      "Once overshooting or reaching the end, linearly scan the last block.",
+    ],
+    example: {
+      input: "Sorted array size 16 (step=4), search 55",
+      output: "Jumps 4 -> 8 -> 12 -> linear scan finds 55",
+    },
+    keyPoints: [
+      "O(√n) time and O(1) space without division/bit shifts.",
+      "Only jumps forward, useful on tape/sequential media.",
+    ],
+  },
+
+  interpolationSearch: {
+    title: "Interpolation Search",
+    overview:
+      "Interpolation Search improves on Binary Search for uniformly distributed sorted numbers by estimating where target lies proportionally.",
+    howItWorks: [
+      "Compute pos = low + ((target - arr[low]) * (high - low)) / (arr[high] - arr[low]).",
+      "Narrow low or high based on comparison at pos.",
+    ],
+    example: {
+      input: "Uniform sorted array [10, 20, ..., 100], target 80",
+      output: "Probes index 7 directly in O(1) / O(log log n)",
+    },
+    keyPoints: [
+      "Achieves O(log log n) on uniform data.",
+      "Degrades to O(n) on heavily skewed distributions.",
+    ],
+  },
+
+  exponentialSearch: {
+    title: "Exponential Search",
+    overview:
+      "Exponential Search finds a tight range around target by doubling bounds (1, 2, 4, 8...) and then applies Binary Search.",
+    howItWorks: [
+      "Start at bound = 1 and double bound while arr[bound] <= target.",
+      "Run Binary Search inside [bound / 2, min(bound, n - 1)].",
+    ],
+    example: {
+      input: "Large sorted array, target near index 6",
+      output: "Bounds 1->2->4->8, Binary Search [4..8]",
+    },
+    keyPoints: [
+      "Ideal for unbounded / infinite streams or targets near the start.",
+      "Runs in O(log i) where i is target's index.",
+    ],
+  },
+
+  ternarySearch: {
+    title: "Ternary Search",
+    overview:
+      "Ternary Search splits a sorted interval into three parts using mid1 and mid2 (commonly used to find extrema on unimodal curves).",
+    howItWorks: [
+      "Compute mid1 = left + (right - left)/3 and mid2 = right - (right - left)/3.",
+      "Eliminate two thirds or narrow to [mid1 + 1, mid2 - 1].",
+    ],
+    example: {
+      input: "Sorted array [1..27], target 14",
+      output: "Narrows down by 1/3 each iteration",
+    },
+    keyPoints: [
+      "Binary Search makes fewer total comparisons on arrays.",
+      "Ternary Search shines when optimizing continuous unimodal functions.",
+    ],
+  },
+
+  quickSelect: {
+    title: "Quickselect (k-th Element)",
+    overview:
+      "Quickselect locates the median (or k-th smallest element) in O(n) average time by recursing only into the partition containing index k.",
+    howItWorks: [
+      "Choose a pivot and partition the array as in Quick Sort.",
+      "If pivot index === k, return arr[k]; otherwise recurse left or right only.",
+    ],
+    example: {
+      input: "Array of 30 items, find median (index 15)",
+      output: "Locates exact median in O(n) average time",
+    },
+    keyPoints: [
+      "Avoids sorting the half that cannot contain index k.",
+      "Powers C++ `std::nth_element`.",
+    ],
+  },
+
+  fisherYates: {
+    title: "Fisher-Yates Shuffle",
+    overview:
+      "Fisher-Yates produces a mathematically uniform random permutation of an array in O(n) time and O(1) space.",
+    howItWorks: [
+      "Iterate i from n - 1 down to 1.",
+      "Pick a random index j in [0, i] and swap arr[i] with arr[j].",
+    ],
+    example: {
+      input: "[10, 20, 30, 40, 50]",
+      output: "Every n! permutation is equally likely",
+    },
+    keyPoints: [
+      "Naive `sort(() => Math.random() - 0.5)` is biased; Fisher-Yates is uniform.",
+      "Takes exactly n - 1 swaps.",
+    ],
+  },
 };
 
 export { learningData };

@@ -18,32 +18,28 @@ import com.algorithmvisualizer.backend.quiz.dto.QuizResponse;
 import com.algorithmvisualizer.backend.quiz.dto.QuizResultResponse;
 import com.algorithmvisualizer.backend.quiz.dto.QuizSubmitRequest;
 import com.algorithmvisualizer.backend.quiz.service.QuizService;
-import com.algorithmvisualizer.backend.repository.UserRepository;
+import com.algorithmvisualizer.backend.service.UserService;
 
 @RestController
 @RequestMapping("/api/quizzes")
 public class QuizController {
 
     private final QuizService quizService;
-    private final UserRepository userRepository;
+    private final UserService userService;
 
     public QuizController(
             QuizService quizService,
-            UserRepository userRepository) {
+            UserService userService) {
 
         this.quizService = quizService;
-        this.userRepository = userRepository;
+        this.userService = userService;
     }
 
     @GetMapping
     public ResponseEntity<List<QuizLibraryResponse>> getQuizLibrary(
             Authentication authentication) {
 
-        String email = authentication.getName();
-
-        User user = userRepository.findByEmail(email)
-                .orElseThrow(() ->
-                        new RuntimeException("User not found"));
+        User user = userService.getRequiredUserByEmail(authentication.getName());
 
         List<QuizLibraryResponse> quizzes =
                 quizService.getQuizLibrary(user);
@@ -67,11 +63,7 @@ public class QuizController {
             @RequestBody QuizSubmitRequest request,
             Authentication authentication) {
 
-        String email = authentication.getName();
-
-        User user = userRepository.findByEmail(email)
-                .orElseThrow(() ->
-                        new RuntimeException("User not found"));
+        User user = userService.getRequiredUserByEmail(authentication.getName());
 
         QuizResultResponse result =
                 quizService.submitQuiz(
@@ -86,11 +78,7 @@ public class QuizController {
     public ResponseEntity<List<QuizAttemptResponse>> getAttemptHistory(
             Authentication authentication) {
 
-        String email = authentication.getName();
-
-        User user = userRepository.findByEmail(email)
-                .orElseThrow(() ->
-                        new RuntimeException("User not found"));
+        User user = userService.getRequiredUserByEmail(authentication.getName());
 
         List<QuizAttemptResponse> attempts =
                 quizService.getUserAttemptHistory(user);

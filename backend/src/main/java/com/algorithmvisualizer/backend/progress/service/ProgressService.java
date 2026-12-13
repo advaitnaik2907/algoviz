@@ -14,6 +14,7 @@ import com.algorithmvisualizer.backend.quiz.entity.Quiz;
 import com.algorithmvisualizer.backend.quiz.entity.QuizAttempt;
 import com.algorithmvisualizer.backend.quiz.repository.QuizAttemptRepository;
 import com.algorithmvisualizer.backend.quiz.repository.QuizRepository;
+import com.algorithmvisualizer.backend.quiz.service.AttemptStats;
 
 @Service
 public class ProgressService {
@@ -102,23 +103,10 @@ public class ProgressService {
 
         int totalAlgorithms = quizzes.size();
 
-        double overallProgress = totalAlgorithms == 0
-                ? 0.0
-                : ((double) completedAlgorithms / totalAlgorithms) * 100.0;
+        double overallProgress = AttemptStats.overallProgress(
+                completedAlgorithms, totalAlgorithms);
 
-        // Calculate average score
-        double averageScore = 0.0;
-
-        if (!attempts.isEmpty()) {
-
-            double totalScore = 0.0;
-
-            for (QuizAttempt attempt : attempts) {
-                totalScore += attempt.getPercentage();
-            }
-
-            averageScore = totalScore / attempts.size();
-        }
+        double averageScore = AttemptStats.averagePercentage(attempts);
 
         return new ProgressResponse(
                 totalAlgorithms,

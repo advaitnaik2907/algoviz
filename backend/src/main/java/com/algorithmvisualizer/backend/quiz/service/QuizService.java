@@ -2,14 +2,15 @@ package com.algorithmvisualizer.backend.quiz.service;
 
 import java.time.LocalDateTime;
 import java.util.Comparator;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.Optional;
 import java.util.stream.Collectors;
 
 import org.springframework.stereotype.Service;
 
 import com.algorithmvisualizer.backend.entity.User;
+import com.algorithmvisualizer.backend.exception.ResourceNotFoundException;
 import com.algorithmvisualizer.backend.quiz.dto.QuestionResponse;
 import com.algorithmvisualizer.backend.quiz.dto.QuizAttemptResponse;
 import com.algorithmvisualizer.backend.quiz.dto.QuizLibraryResponse;
@@ -42,15 +43,9 @@ public class QuizService {
 
     public QuizResponse getQuizByAlgorithm(String algorithm) {
 
-        Optional<Quiz> quizOptional =
-                quizRepository.findByAlgorithm(algorithm);
-
-        if (quizOptional.isEmpty()) {
-            throw new RuntimeException(
-                    "Quiz not found for algorithm: " + algorithm);
-        }
-
-        Quiz quiz = quizOptional.get();
+        Quiz quiz = quizRepository.findByAlgorithm(algorithm)
+                .orElseThrow(() -> new ResourceNotFoundException(
+                        "Quiz not found for algorithm: " + algorithm));
 
         List<Question> questions =
                 questionRepository.findByQuizId(quiz.getId());
@@ -80,25 +75,28 @@ public class QuizService {
         List<QuizAttempt> attempts =
                 quizAttemptRepository.findByUserId(user.getId());
 
+        Map<Long, List<QuizAttempt>> attemptsByQuiz = attempts.stream()
+                .collect(Collectors.groupingBy(
+                        attempt -> attempt.getQuiz().getId()));
+
+        Map<Long, Integer> questionCountsByQuiz = new HashMap<>();
+        for (Object[] row : questionRepository.countQuestionsByQuizId()) {
+            Long quizId = ((Number) row[0]).longValue();
+            int count = ((Number) row[1]).intValue();
+            questionCountsByQuiz.put(quizId, count);
+        }
+
         return quizzes.stream()
                 .map(quiz -> {
 
-                    List<Question> questions =
-                            questionRepository.findByQuizId(quiz.getId());
+                    int totalQuestions =
+                            questionCountsByQuiz.getOrDefault(quiz.getId(), 0);
 
                     List<QuizAttempt> quizAttempts =
-                            attempts.stream()
-                                    .filter(attempt ->
-                                            attempt.getQuiz()
-                                                    .getId()
-                                                    .equals(quiz.getId()))
-                                    .collect(Collectors.toList());
+                            attemptsByQuiz.getOrDefault(quiz.getId(), List.of());
 
-                    boolean completed =
-                            !quizAttempts.isEmpty();
-
-                    int attemptCount =
-                            quizAttempts.size();
+                    boolean completed = !quizAttempts.isEmpty();
+                    int attemptCount = quizAttempts.size();
 
                     int bestScore = 0;
                     double bestPercentage = 0;
@@ -107,17 +105,13 @@ public class QuizService {
 
                         QuizAttempt bestAttempt =
                                 quizAttempts.stream()
-                                        .max(
-                                                Comparator.comparingDouble(
-                                                        QuizAttempt::getPercentage))
+                                        .max(Comparator.comparingDouble(
+                                                QuizAttempt::getPercentage))
                                         .orElse(null);
 
                         if (bestAttempt != null) {
-                            bestScore =
-                                    bestAttempt.getScore();
-
-                            bestPercentage =
-                                    bestAttempt.getPercentage();
+                            bestScore = bestAttempt.getScore();
+                            bestPercentage = bestAttempt.getPercentage();
                         }
                     }
 
@@ -125,7 +119,7 @@ public class QuizService {
                             quiz.getId(),
                             quiz.getAlgorithm(),
                             quiz.getTitle(),
-                            questions.size(),
+                            totalQuestions,
                             completed,
                             attemptCount,
                             bestScore,
@@ -139,20 +133,16 @@ public class QuizService {
             QuizSubmitRequest request,
             User user) {
 
-        Optional<Quiz> quizOptional =
-                quizRepository.findById(quizId);
-
-        if (quizOptional.isEmpty()) {
-            throw new RuntimeException("Quiz not found");
-        }
-
-        Quiz quiz = quizOptional.get();
+        Quiz quiz = quizRepository.findById(quizId)
+                .orElseThrow(() -> new ResourceNotFoundException("Quiz not found"));
 
         List<Question> questions =
                 questionRepository.findByQuizId(quizId);
 
         Map<Long, String> answers =
-                request.getAnswers();
+                request != null && request.getAnswers() != null
+                        ? request.getAnswers()
+                        : Map.of();
 
         int score = 0;
 
@@ -162,15 +152,14 @@ public class QuizService {
                     answers.get(question.getId());
 
             if (selectedAnswer != null &&
-                    selectedAnswer.equalsIgnoreCase(
+                    selectedAnswer.trim().equalsIgnoreCase(
                             question.getCorrectAnswer())) {
 
                 score++;
             }
         }
 
-        int totalQuestions =
-                questions.size();
+        int totalQuestions = questions.size();
 
         double percentage =
                 totalQuestions == 0
@@ -198,7 +187,7 @@ public class QuizService {
             User user) {
 
         List<QuizAttempt> attempts =
-                quizAttemptRepository.findByUserId(
+                quizAttemptRepository.findByUserIdOrderByCompletedAtDesc(
                         user.getId());
 
         return attempts.stream()

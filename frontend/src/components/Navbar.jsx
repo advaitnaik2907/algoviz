@@ -1,5 +1,6 @@
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { clearSession, getUserName, isLoggedIn } from "../utils/auth";
+import BrandLogo from "./BrandLogo";
 import "./Navbar.css";
 
 function Navbar() {
@@ -16,8 +17,8 @@ function Navbar() {
 
   return (
     <header className="learn-navbar">
-      <Link to="/" className="learn-logo">
-        Algo<span>Viz</span>
+      <Link to="/" className="learn-logo" aria-label="AlgoViz Home">
+        <BrandLogo size={34} />
       </Link>
 
       <nav>
@@ -29,17 +30,25 @@ function Navbar() {
         </Link>
 
         <Link
-          to="/learn"
-          className={location.pathname.startsWith("/learn") ? "active" : ""}
+          to="/data-structures"
+          className={
+            location.pathname.startsWith("/data-structures") ? "active" : ""
+          }
         >
-          Learn
+          Data Structures
         </Link>
 
         <Link
-          to="/visualizer"
-          className={location.pathname === "/visualizer" ? "active" : ""}
+          to="/algorithms"
+          className={
+            location.pathname.startsWith("/algorithms") ||
+            location.pathname.startsWith("/learn") ||
+            location.pathname === "/visualizer"
+              ? "active"
+              : ""
+          }
         >
-          Visualizer
+          Algorithms
         </Link>
 
         <Link

@@ -1,7 +1,7 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { API_BASE_URL } from "../../config";
-import { getToken } from "../../utils/auth";
+import { clearSession, getToken } from "../../utils/auth";
 import "./Dashboard.css";
 
 function Dashboard() {
@@ -11,11 +11,8 @@ function Dashboard() {
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");
 
-    const fetchDashboard = async () => {
+    const loadDashboard = useCallback(async () => {
         try {
-            setLoading(true);
-            setError("");
-
             const token = getToken();
 
             if (!token) {
@@ -35,6 +32,7 @@ function Dashboard() {
             );
 
             if (response.status === 401) {
+                clearSession();
                 setError(
                     "Your session has expired. Please login again."
                 );
@@ -53,11 +51,20 @@ function Dashboard() {
         } finally {
             setLoading(false);
         }
-    };
+    }, []);
 
     useEffect(() => {
-        fetchDashboard();
-    }, []);
+        let active = true;
+        const run = async () => {
+            if (active) {
+                await loadDashboard();
+            }
+        };
+        run();
+        return () => {
+            active = false;
+        };
+    }, [loadDashboard]);
 
     const formatPercentage = (value) =>
         Number(value || 0).toFixed(1);

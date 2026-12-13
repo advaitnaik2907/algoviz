@@ -16,15 +16,15 @@
   background:
     radial-gradient(
       circle at 20% 20%,
-      rgba(37, 99, 235, 0.14),
+      rgba(44, 52, 128, 0.14),
       transparent 30%
     ),
     radial-gradient(
       circle at 80% 80%,
-      rgba(124, 58, 237, 0.12),
+      rgba(44, 52, 128, 0.12),
       transparent 30%
     ),
-    #0f172a;
+    #000000;
 }
 
 
@@ -43,15 +43,15 @@
   background:
     linear-gradient(
       145deg,
-      rgba(17, 24, 39, 0.98),
-      rgba(15, 23, 42, 0.97)
+      rgba(12, 12, 12, 0.98),
+      rgba(10, 10, 10, 0.97)
     );
 
-  border: 1px solid #1e293b;
+  border: 1px solid #141414;
   border-radius: 16px;
 
   box-shadow:
-    0 25px 60px rgba(2, 6, 23, 0.4);
+    0 25px 60px rgba(0, 0, 0, 0.4);
 
   position: relative;
   overflow: hidden;
@@ -68,7 +68,7 @@
   top: -100px;
   right: -80px;
 
-  background: rgba(37, 99, 235, 0.12);
+  background: rgba(44, 52, 128, 0.12);
 
   border-radius: 50%;
 
@@ -91,7 +91,7 @@
 .auth-header h1 {
   margin: 0 0 9px;
 
-  color: #f8fafc;
+  color: #ffffff;
 
   font-size: 28px;
   font-weight: 800;
@@ -102,7 +102,7 @@
 .auth-header p {
   margin: 0;
 
-  color: #94a3b8;
+  color: #a3a3a3;
 
   font-size: 13px;
   line-height: 1.6;
@@ -122,7 +122,7 @@
 
   margin-bottom: 8px;
 
-  color: #cbd5e1;
+  color: #e5e5e5;
 
   font-size: 13px;
   font-weight: 600;
@@ -135,10 +135,10 @@
 
   box-sizing: border-box;
 
-  color: #f8fafc;
-  background: #0f172a;
+  color: #ffffff;
+  background: #000000;
 
-  border: 1px solid #334155;
+  border: 1px solid #262626;
   border-radius: 8px;
 
   outline: none;
@@ -152,16 +152,16 @@
 }
 
 .auth-field input::placeholder {
-  color: #475569;
+  color: #404040;
 }
 
 .auth-field input:focus {
-  background: #111827;
+  background: #0a0a0a;
 
-  border-color: #2563eb;
+  border-color: #2c3480;
 
   box-shadow:
-    0 0 0 3px rgba(37, 99, 235, 0.12);
+    0 0 0 3px rgba(44, 52, 128, 0.12);
 }
 
 
@@ -174,14 +174,14 @@
 
   padding: 13px;
 
-  border: 1px solid rgba(96, 165, 250, 0.2);
+  border: 1px solid rgba(44, 52, 128, 0.2);
   border-radius: 8px;
 
   background:
     linear-gradient(
       135deg,
-      #2563eb,
-      #1d4ed8
+      #2c3480,
+      #3b45a3
     );
 
   color: #ffffff;
@@ -192,7 +192,7 @@
   cursor: pointer;
 
   box-shadow:
-    0 8px 20px rgba(37, 99, 235, 0.18);
+    0 8px 20px rgba(44, 52, 128, 0.18);
 
   transition:
     transform 0.2s ease,
@@ -204,7 +204,7 @@
   transform: translateY(-2px);
 
   box-shadow:
-    0 12px 25px rgba(37, 99, 235, 0.28);
+    0 12px 25px rgba(44, 52, 128, 0.28);
 
   filter: brightness(1.08);
 }
@@ -274,13 +274,13 @@
 .auth-footer p {
   margin: 0;
 
-  color: #64748b;
+  color: #737373;
 
   font-size: 13px;
 }
 
 .auth-footer a {
-  color: #60a5fa;
+  color: #8b95ff;
 
   font-weight: 600;
 
@@ -290,7 +290,7 @@
 }
 
 .auth-footer a:hover {
-  color: #93c5fd;
+  color: #8b95ff;
 
   text-decoration: underline;
 }

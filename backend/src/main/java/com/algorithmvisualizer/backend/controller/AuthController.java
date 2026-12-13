@@ -1,10 +1,9 @@
 package com.algorithmvisualizer.backend.controller;
 
-import java.util.HashMap;
 import java.util.Map;
 
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -16,7 +15,6 @@ import com.algorithmvisualizer.backend.service.UserService;
 
 @RestController
 @RequestMapping("/api/auth")
-@CrossOrigin(origins = "http://localhost:5173")
 public class AuthController {
 
     private final UserService userService;
@@ -31,9 +29,9 @@ public class AuthController {
     }
 
     @PostMapping("/signup")
-    public ResponseEntity<AuthResponse> signup(@RequestBody User user) {
+    public ResponseEntity<AuthResponse> signup(@RequestBody SignupRequest request) {
 
-        User savedUser = userService.signup(user);
+        User savedUser = userService.signup(request);
 
         AuthResponse response = new AuthResponse(
                 savedUser.getId(),
@@ -41,40 +39,33 @@ public class AuthController {
                 savedUser.getEmail()
         );
 
-        return ResponseEntity.ok(response);
+        return ResponseEntity.status(HttpStatus.CREATED).body(response);
     }
 
     @PostMapping("/login")
     public ResponseEntity<?> login(@RequestBody LoginRequest request) {
+        if (request == null
+                || request.getEmail() == null
+                || request.getEmail().isBlank()
+                || request.getPassword() == null
+                || request.getPassword().isEmpty()) {
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST)
+                    .body(Map.of("message", "Email and password are required"));
+        }
 
         return userService.findByEmail(request.getEmail())
+                .filter(user -> userService.checkPassword(
+                        request.getPassword(),
+                        user.getPassword()))
                 .map(user -> {
-
-                    boolean passwordMatches =
-                            userService.checkPassword(
-                                    request.getPassword(),
-                                    user.getPassword()
-                            );
-
-                    if (!passwordMatches) {
-                        return ResponseEntity.status(401)
-                                .body("Invalid email or password");
-                    }
-
-                    String token =
-                            jwtService.generateToken(user.getEmail());
-
-                    Map<String, Object> response = new HashMap<>();
-
-                    response.put("token", token);
-                    response.put("name", user.getName());
-                    response.put("email", user.getEmail());
-
-                    return ResponseEntity.ok(response);
+                    String token = jwtService.generateToken(user.getEmail());
+                    return ResponseEntity.<Object>ok(Map.of(
+                            "token", token,
+                            "name", user.getName(),
+                            "email", user.getEmail()
+                    ));
                 })
-                .orElse(
-                        ResponseEntity.status(401)
-                                .body("Invalid email or password")
-                );
+                .orElseGet(() -> ResponseEntity.status(HttpStatus.UNAUTHORIZED)
+                        .body(Map.of("message", "Invalid email or password")));
     }
 }

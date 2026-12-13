@@ -1,9 +1,24 @@
+:root {
+  --bg-primary: #000000;
+  --surface-1: #0a0a0a;
+  --surface-2: #121212;
+  --text-secondary: #ffffff;
+  --text-muted: #a3a3a3;
+  --border-subtle: rgba(255, 255, 255, 0.14);
+  --cobalt-deep: #2c3480;
+  --cobalt-hover: #3b45a3;
+  --cobalt-light: #8b95ff;
+}
+
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
 
+html,
 body {
-  font-family: Arial, sans-serif;
+  background-color: #000000;
+  color: #ffffff;
+  font-family: Arial, Helvetica, sans-serif;
 }

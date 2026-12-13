@@ -1,5 +1,7 @@
 import { Link, useNavigate } from "react-router-dom";
 import Footer from "./Footer";
+import BrandLogo from "./BrandLogo";
+import { isLoggedIn } from "../utils/auth";
 // import "./LandingPage.css";
 function LandingPage() {
   const navigate = useNavigate();
@@ -9,9 +11,7 @@ function LandingPage() {
   // =========================================================
 
   const handleGetStarted = () => {
-    const token = localStorage.getItem("token");
-
-    if (token) {
+    if (isLoggedIn()) {
       navigate("/dashboard");
     } else {
       navigate("/login");
@@ -28,16 +28,7 @@ function LandingPage() {
       <nav className="landing-nav">
 
         <div className="landing-logo">
-
-          <div className="landing-logo-icon">
-            A
-          </div>
-
-          <div>
-            <h2>Algorithm Visualizer</h2>
-            <span>Learn • Visualize • Master</span>
-          </div>
-
+          <BrandLogo size={40} subtitle="Learn • Visualize • Master" />
         </div>
 
         <div className="landing-nav-links">

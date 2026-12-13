@@ -1,3 +1,5 @@
+import { Link } from "react-router-dom";
+import BrandLogo from "./BrandLogo";
 import "./Footer.css";
 
 function Footer() {
@@ -7,7 +9,7 @@ function Footer() {
 
         <div className="site-footer-brand">
           <div className="site-footer-logo">
-            Algo<span>Viz</span>
+            <BrandLogo size={34} />
           </div>
 
           <p>
@@ -20,25 +22,25 @@ function Footer() {
           <div>
             <span>EXPLORE</span>
 
-            <a href="/learn">
-              Learn
-            </a>
+            <Link to="/data-structures">
+              Data Structures
+            </Link>
 
-            <a href="/visualizer">
-              Visualizer
-            </a>
+            <Link to="/algorithms">
+              Algorithms
+            </Link>
           </div>
 
           <div>
-            <span>TOPICS</span>
+            <span>PRACTICE</span>
 
-            <a href="/learn">
-              Sorting
-            </a>
+            <Link to="/quiz">
+              Quizzes
+            </Link>
 
-            <a href="/learn">
-              Searching
-            </a>
+            <Link to="/dashboard">
+              Dashboard
+            </Link>
           </div>
         </div>
 

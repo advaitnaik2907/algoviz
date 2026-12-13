@@ -9,32 +9,28 @@ import org.springframework.web.bind.annotation.RestController;
 import com.algorithmvisualizer.backend.entity.User;
 import com.algorithmvisualizer.backend.progress.dto.ProgressResponse;
 import com.algorithmvisualizer.backend.progress.service.ProgressService;
-import com.algorithmvisualizer.backend.repository.UserRepository;
+import com.algorithmvisualizer.backend.service.UserService;
 
 @RestController
 @RequestMapping("/api/progress")
 public class ProgressController {
 
     private final ProgressService progressService;
-    private final UserRepository userRepository;
+    private final UserService userService;
 
     public ProgressController(
             ProgressService progressService,
-            UserRepository userRepository) {
+            UserService userService) {
 
         this.progressService = progressService;
-        this.userRepository = userRepository;
+        this.userService = userService;
     }
 
     @GetMapping
     public ResponseEntity<ProgressResponse> getProgress(
             Authentication authentication) {
 
-        String email = authentication.getName();
-
-        User user = userRepository.findByEmail(email)
-                .orElseThrow(() ->
-                        new RuntimeException("User not found"));
+        User user = userService.getRequiredUserByEmail(authentication.getName());
 
         ProgressResponse progress =
                 progressService.getUserProgress(user);

@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { API_BASE_URL } from "../config";
+import { clearSession, getToken } from "../utils/auth";
 import "./Quiz.css";
 
 
@@ -20,21 +21,9 @@ function Quiz() {
     const [submitting, setSubmitting] = useState(false);
     const [result, setResult] = useState(null);
 
-    /*
-     * QUIZ LIBRARY
-     */
-    useEffect(() => {
-        if (!algorithm) {
-            fetchQuizLibrary();
-        }
-    }, [algorithm]);
-
-    const fetchQuizLibrary = async () => {
+    const loadQuizLibrary = useCallback(async () => {
         try {
-            setLoading(true);
-            setError("");
-
-            const token = localStorage.getItem("token");
+            const token = getToken();
 
             const response = await fetch(
                 `${API_BASE_URL}/api/quizzes`,
@@ -54,6 +43,7 @@ function Quiz() {
                     response.status === 401 ||
                     response.status === 403
                 ) {
+                    clearSession();
                     throw new Error(
                         "Your session has expired. Please login again."
                     );
@@ -66,6 +56,9 @@ function Quiz() {
 
             const data = await response.json();
 
+            setQuiz(null);
+            setResult(null);
+            setError("");
             setQuizzes(data);
         } catch (err) {
             console.error(err);
@@ -76,23 +69,15 @@ function Quiz() {
         } finally {
             setLoading(false);
         }
-    };
+    }, []);
 
-    /*
-     * ACTUAL QUIZ
-     */
-    useEffect(() => {
-        if (algorithm) {
-            fetchQuiz();
+    const loadQuiz = useCallback(async () => {
+        if (!algorithm) {
+            return;
         }
-    }, [algorithm]);
 
-    const fetchQuiz = async () => {
         try {
-            setLoading(true);
-            setError("");
-
-            const token = localStorage.getItem("token");
+            const token = getToken();
 
             const response = await fetch(
                 `${API_BASE_URL}/api/quizzes/${algorithm}`,
@@ -112,6 +97,7 @@ function Quiz() {
                     response.status === 401 ||
                     response.status === 403
                 ) {
+                    clearSession();
                     throw new Error(
                         "Your session has expired. Please login again."
                     );
@@ -128,9 +114,10 @@ function Quiz() {
             setCurrentQuestion(0);
             setAnswers({});
             setResult(null);
+            setError("");
         } catch (err) {
             console.error(err);
-
+            setQuiz(null);
             setError(
                 err.message ||
                 "Unable to load quiz. Please try again."
@@ -138,9 +125,39 @@ function Quiz() {
         } finally {
             setLoading(false);
         }
+    }, [algorithm]);
+
+    useEffect(() => {
+        let active = true;
+        const run = async () => {
+            if (!active) return;
+            if (algorithm) {
+                await loadQuiz();
+            } else {
+                await loadQuizLibrary();
+            }
+        };
+        run();
+        return () => {
+            active = false;
+        };
+    }, [algorithm, loadQuiz, loadQuizLibrary]);
+
+    const handleRetryLibrary = () => {
+        setLoading(true);
+        setError("");
+        loadQuizLibrary();
+    };
+
+    const handleRetryQuizFetch = () => {
+        setLoading(true);
+        setError("");
+        loadQuiz();
     };
 
     const handleStartQuiz = (quizItem) => {
+        setLoading(true);
+        setError("");
         navigate(`/quiz/${quizItem.algorithm}`);
     };
 
@@ -196,7 +213,7 @@ function Quiz() {
                 firstUnansweredIndex
             );
 
-            alert(
+            setError(
                 "Please answer all questions before submitting."
             );
 
@@ -322,7 +339,7 @@ function Quiz() {
 
                     <button
                         className="quiz-primary-btn"
-                        onClick={fetchQuizLibrary}
+                        onClick={handleRetryLibrary}
                     >
                         Try Again
                     </button>
@@ -353,7 +370,7 @@ function Quiz() {
 
                         <button
                             className="quiz-primary-btn"
-                            onClick={fetchQuiz}
+                            onClick={handleRetryQuizFetch}
                         >
                             Try Again
                         </button>

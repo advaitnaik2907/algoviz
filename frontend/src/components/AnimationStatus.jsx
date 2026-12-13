@@ -1,15 +1,16 @@
 
+import { algorithms } from "../data/algorithms";
+
 function AnimationStatus({
   algorithmId,
   step,
   currentStep,
   totalSteps,
   isRunning,
-  array,
 }) {
   const isSearching =
-    algorithmId === "linearSearch" ||
-    algorithmId === "binarySearch";
+    algorithms[algorithmId]?.category === "Searching" ||
+    algorithmId === "quickSelect";
 
   // Initial idle state
   if (totalSteps === 0) {

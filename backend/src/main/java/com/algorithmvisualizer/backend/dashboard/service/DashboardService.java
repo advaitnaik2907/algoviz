@@ -5,6 +5,7 @@ import com.algorithmvisualizer.backend.entity.User;
 import com.algorithmvisualizer.backend.quiz.entity.QuizAttempt;
 import com.algorithmvisualizer.backend.quiz.repository.QuizAttemptRepository;
 import com.algorithmvisualizer.backend.quiz.repository.QuizRepository;
+import com.algorithmvisualizer.backend.quiz.service.AttemptStats;
 
 import org.springframework.stereotype.Service;
 
@@ -28,40 +29,22 @@ public class DashboardService {
 
     public DashboardResponse getDashboard(User user) {
 
-        // Get all available quizzes
         int totalAlgorithms = (int) quizRepository.count();
 
-        // Get all attempts made by this user
         List<QuizAttempt> attempts =
                 quizAttemptRepository.findByUserId(user.getId());
 
-        // Find number of unique completed algorithms
         long completedAlgorithms = attempts.stream()
                 .map(attempt -> attempt.getQuiz().getId())
                 .distinct()
                 .count();
 
-        // Calculate overall progress
-        double overallProgress = totalAlgorithms == 0
-                ? 0.0
-                : ((double) completedAlgorithms / totalAlgorithms) * 100.0;
+        double overallProgress = AttemptStats.overallProgress(
+                completedAlgorithms, totalAlgorithms);
 
-        // Total attempts
         int totalAttempts = attempts.size();
 
-        // Calculate average score
-        double averageScore = 0.0;
-
-        if (!attempts.isEmpty()) {
-
-            double totalScore = 0.0;
-
-            for (QuizAttempt attempt : attempts) {
-                totalScore += attempt.getPercentage();
-            }
-
-            averageScore = totalScore / attempts.size();
-        }
+        double averageScore = AttemptStats.averagePercentage(attempts);
 
         // Get latest 5 attempts
         List<DashboardResponse.RecentAttempt> recentAttempts =

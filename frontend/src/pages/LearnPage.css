@@ -9,15 +9,15 @@
   background:
     radial-gradient(
       circle at 15% 10%,
-      rgba(108, 99, 255, 0.08),
+      rgba(44, 52, 128, 0.08),
       transparent 30%
     ),
     radial-gradient(
       circle at 85% 35%,
-      rgba(108, 99, 255, 0.05),
+      rgba(44, 52, 128, 0.05),
       transparent 28%
     ),
-    #0b1020;
+    #000000;
 
   color: #ffffff;
 
@@ -60,12 +60,12 @@
 
   padding: 7px 13px;
 
-  border: 1px solid rgba(108, 99, 255, 0.35);
+  border: 1px solid rgba(44, 52, 128, 0.35);
   border-radius: 999px;
 
-  background: rgba(108, 99, 255, 0.08);
+  background: rgba(44, 52, 128, 0.08);
 
-  color: #8f88ff;
+  color: #8b95ff;
 
   font-size: 11px;
   font-weight: 700;
@@ -88,7 +88,7 @@
 }
 
 .learn-hero h1 span {
-  color: #756cff;
+  color: #8b95ff;
 }
 
 .learn-hero p {
@@ -96,7 +96,7 @@
 
   margin: 25px auto 0;
 
-  color: #9ba5bd;
+  color: #a3a3a3;
 
   font-size: 16px;
 
@@ -140,7 +140,10 @@
 .section-number {
   flex-shrink: 0;
 
-  color: #6c63ff;
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: #2c3480;
+  color: #ffffff;
 
   font-size: 13px;
 
@@ -168,7 +171,7 @@
 
   margin: 0;
 
-  color: #7f8aa3;
+  color: #a3a3a3;
 
   font-size: 13px;
 
@@ -243,7 +246,7 @@
   background: linear-gradient(
     90deg,
     transparent,
-    #6c63ff,
+    #2c3480,
     transparent
   );
 
@@ -257,11 +260,11 @@
 
   background: rgba(24, 31, 53, 0.98);
 
-  border-color: rgba(108, 99, 255, 0.4);
+  border-color: rgba(44, 52, 128, 0.4);
 
   box-shadow:
     0 15px 40px rgba(0, 0, 0, 0.25),
-    0 0 25px rgba(108, 99, 255, 0.06);
+    0 0 25px rgba(44, 52, 128, 0.06);
 }
 
 .learning-algorithm-card:hover::before {
@@ -293,9 +296,9 @@
 
   border-radius: 6px;
 
-  background: rgba(108, 99, 255, 0.1);
+  background: rgba(44, 52, 128, 0.1);
 
-  color: #8f88ff;
+  color: #8b95ff;
 
   font-size: 10px;
 
@@ -307,7 +310,7 @@
 }
 
 .algorithm-arrow {
-  color: #66718a;
+  color: #737373;
 
   font-size: 20px;
 
@@ -317,7 +320,7 @@
 }
 
 .learning-algorithm-card:hover .algorithm-arrow {
-  color: #8f88ff;
+  color: #8b95ff;
 
   transform: translateX(4px);
 }
@@ -342,7 +345,7 @@
 .algorithm-description {
   margin: 0;
 
-  color: #8994ad;
+  color: #a3a3a3;
 
   font-size: 13px;
 
@@ -379,7 +382,7 @@
 }
 
 .algorithm-complexity span {
-  color: #66718a;
+  color: #737373;
 
   font-size: 9px;
 
@@ -417,14 +420,14 @@
 
   box-sizing: border-box;
 
-  border: 1px solid rgba(108, 99, 255, 0.2);
+  border: 1px solid rgba(44, 52, 128, 0.2);
 
   border-radius: 18px;
 
   background:
     linear-gradient(
       135deg,
-      rgba(108, 99, 255, 0.12),
+      rgba(44, 52, 128, 0.12),
       rgba(18, 25, 44, 0.9)
     );
 }
@@ -434,7 +437,7 @@
 }
 
 .learning-cta-content > span {
-  color: #8f88ff;
+  color: #8b95ff;
 
   font-size: 10px;
 
@@ -486,7 +489,7 @@
 
   border-radius: 9px;
 
-  background: #6c63ff;
+  background: #2c3480;
 
   color: #ffffff;
 
@@ -497,7 +500,7 @@
   font-weight: 700;
 
   box-shadow:
-    0 8px 25px rgba(108, 99, 255, 0.22);
+    0 8px 25px rgba(44, 52, 128, 0.22);
 
   transition:
     transform 0.2s ease,
@@ -508,10 +511,10 @@
 .lesson-visualize-button:hover {
   transform: translateY(-2px);
 
-  background: #786fff;
+  background: #3b45a3;
 
   box-shadow:
-    0 12px 30px rgba(108, 99, 255, 0.3);
+    0 12px 30px rgba(44, 52, 128, 0.3);
 }
 
 .lesson-visualize-button span {
@@ -613,4 +616,59 @@
     font-size: 23px;
   }
 
+}
+
+
+.catalog-toolbar {
+  margin-top: 32px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.catalog-filter-pills {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.catalog-pill {
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.04);
+  color: #e5e5e5;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.catalog-pill:hover {
+  border-color: rgba(44, 52, 128, 0.5);
+  color: #ffffff;
+}
+
+.catalog-pill.active {
+  background: rgba(44, 52, 128, 0.24);
+  border-color: #2c3480;
+  color: #ffffff;
+}
+
+.catalog-search {
+  width: 100%;
+  max-width: 480px;
+  padding: 11px 16px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(10, 10, 10, 0.85);
+  color: #ffffff;
+  font-size: 14px;
+  outline: none;
+}
+
+.catalog-search:focus {
+  border-color: #2c3480;
 }

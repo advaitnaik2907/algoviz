@@ -5,10 +5,10 @@
 .site-footer {
   width: 100%;
 
-  background: #080d1a;
+  background: #000000;
   border-top: 1px solid rgba(255, 255, 255, 0.08);
 
-  color: #aeb6cc;
+  color: #e5e5e5;
 
   box-sizing: border-box;
 }
@@ -37,21 +37,13 @@
 }
 
 .site-footer-logo {
-  font-size: 25px;
-  font-weight: 800;
-  color: #ffffff;
-
   margin-bottom: 12px;
-}
-
-.site-footer-logo span {
-  color: #6c63ff;
 }
 
 .site-footer-brand p {
   margin: 0;
 
-  color: #8993aa;
+  color: #a3a3a3;
 
   font-size: 14px;
   line-height: 1.7;
@@ -84,7 +76,7 @@
 }
 
 .site-footer-links a {
-  color: #8993aa;
+  color: #a3a3a3;
 
   text-decoration: none;
 
@@ -118,7 +110,7 @@
 .site-footer-bottom p {
   margin: 0;
 
-  color: #68738b;
+  color: #737373;
 
   font-size: 12px;
 }

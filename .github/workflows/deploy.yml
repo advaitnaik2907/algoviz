@@ -39,7 +39,10 @@ jobs:
         working-directory: frontend
         env:
           GITHUB_PAGES: "true"
-        run: npm run build
+          VITE_API_URL: ${{ vars.VITE_API_URL }}
+        run: |
+          npm run build
+          cp dist/index.html dist/404.html
 
       - name: Upload production build
         uses: actions/upload-pages-artifact@v3

@@ -1,22 +1,8 @@
-
 import { useState } from "react";
+import { ALGORITHM_CATEGORIES, algorithmList } from "../data/algorithms";
 
 function Sidebar({ selectedAlgorithm, onSelectAlgorithm }) {
   const [collapsed, setCollapsed] = useState(false);
-
-  const sortingAlgorithms = [
-    { id: "bubbleSort", name: "Bubble Sort" },
-    { id: "selectionSort", name: "Selection Sort" },
-    { id: "insertionSort", name: "Insertion Sort" },
-    { id: "mergeSort", name: "Merge Sort" },
-    { id: "quickSort", name: "Quick Sort" },
-    { id: "heapSort", name: "Heap Sort" },
-  ];
-
-  const searchingAlgorithms = [
-    { id: "linearSearch", name: "Linear Search" },
-    { id: "binarySearch", name: "Binary Search" },
-  ];
 
   return (
     <aside className={`sidebar ${collapsed ? "sidebar-collapsed" : ""}`}>
@@ -32,39 +18,28 @@ function Sidebar({ selectedAlgorithm, onSelectAlgorithm }) {
 
       {!collapsed && (
         <>
-          <h2>Algorithms</h2>
+          <h2>Algorithms ({algorithmList.length})</h2>
 
-          <div className="algorithm-section">
-            <h3>Sorting</h3>
-
-            {sortingAlgorithms.map((algorithm) => (
-              <button
-                key={algorithm.id}
-                className={`algorithm-button ${
-                  selectedAlgorithm === algorithm.id ? "selected" : ""
-                }`}
-                onClick={() => onSelectAlgorithm(algorithm.id)}
-              >
-                {algorithm.name}
-              </button>
-            ))}
-          </div>
-
-          <div className="algorithm-section">
-            <h3>Searching</h3>
-
-            {searchingAlgorithms.map((algorithm) => (
-              <button
-                key={algorithm.id}
-                className={`algorithm-button ${
-                  selectedAlgorithm === algorithm.id ? "selected" : ""
-                }`}
-                onClick={() => onSelectAlgorithm(algorithm.id)}
-              >
-                {algorithm.name}
-              </button>
-            ))}
-          </div>
+          {ALGORITHM_CATEGORIES.map((category) => {
+            const items = algorithmList.filter((a) => a.category === category);
+            if (!items.length) return null;
+            return (
+              <div className="algorithm-section" key={category}>
+                <h3>{category}</h3>
+                {items.map((algorithm) => (
+                  <button
+                    key={algorithm.id}
+                    className={`algorithm-button ${
+                      selectedAlgorithm === algorithm.id ? "selected" : ""
+                    }`}
+                    onClick={() => onSelectAlgorithm(algorithm.id)}
+                  >
+                    {algorithm.name}
+                  </button>
+                ))}
+              </div>
+            );
+          })}
         </>
       )}
     </aside>

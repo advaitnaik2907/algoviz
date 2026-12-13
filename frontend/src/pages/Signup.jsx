@@ -1,6 +1,8 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { API_BASE_URL } from "../config";
+import { extractErrorMessage } from "../utils/auth";
+import BrandLogo from "../components/BrandLogo";
 import "./Signup.css";
 
 function Signup() {
@@ -38,8 +40,8 @@ function Signup() {
       );
 
       if (!response.ok) {
-        const message = await response.text();
-        throw new Error(message || "Signup failed");
+        const message = await extractErrorMessage(response, "Signup failed");
+        throw new Error(message);
       }
 
       setSuccess("Account created successfully!");
@@ -62,6 +64,9 @@ function Signup() {
       <div className="auth-card">
 
         <div className="auth-header">
+          <div style={{ marginBottom: "18px" }}>
+            <BrandLogo size={38} centered />
+          </div>
           <h1>Create Account</h1>
           <p>Start learning algorithms today</p>
         </div>

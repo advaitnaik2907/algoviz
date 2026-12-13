@@ -1,6 +1,7 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { API_BASE_URL } from "../config";
+import { clearSession, getToken } from "../utils/auth";
 import "./QuizHistory.css";
 
 
@@ -11,16 +12,9 @@ function QuizHistory() {
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");
 
-    useEffect(() => {
-        fetchAttemptHistory();
-    }, []);
-
-    const fetchAttemptHistory = async () => {
+    const loadAttemptHistory = useCallback(async () => {
         try {
-            setLoading(true);
-            setError("");
-
-            const token = localStorage.getItem("token");
+            const token = getToken();
 
             const response = await fetch(
                 `${API_BASE_URL}/api/quizzes/attempts/history`,
@@ -37,6 +31,7 @@ function QuizHistory() {
 
             if (!response.ok) {
                 if (response.status === 401 || response.status === 403) {
+                    clearSession();
                     throw new Error(
                         "Your session has expired. Please login again."
                     );
@@ -56,7 +51,26 @@ function QuizHistory() {
         } finally {
             setLoading(false);
         }
+    }, []);
+
+    const handleRetry = () => {
+        setLoading(true);
+        setError("");
+        loadAttemptHistory();
     };
+
+    useEffect(() => {
+        let active = true;
+        const run = async () => {
+            if (active) {
+                await loadAttemptHistory();
+            }
+        };
+        run();
+        return () => {
+            active = false;
+        };
+    }, [loadAttemptHistory]);
 
     const formatDate = (dateString) => {
         if (!dateString) {
@@ -144,7 +158,7 @@ function QuizHistory() {
 
                         <button
                             className="history-retry-btn"
-                            onClick={fetchAttemptHistory}
+                            onClick={handleRetry}
                         >
                             Try Again
                         </button>
@@ -164,7 +178,7 @@ function QuizHistory() {
 
                         <button
                             className="history-primary-btn"
-                            onClick={() => navigate(-1)}
+                            onClick={() => navigate("/quiz")}
                         >
                             Take a Quiz
                         </button>

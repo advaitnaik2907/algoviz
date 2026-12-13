@@ -10,17 +10,17 @@
     background:
         radial-gradient(
             circle at 15% 10%,
-            rgba(37, 99, 235, 0.13),
+            rgba(44, 52, 128, 0.13),
             transparent 28%
         ),
         radial-gradient(
             circle at 85% 15%,
-            rgba(124, 58, 237, 0.11),
+            rgba(44, 52, 128, 0.11),
             transparent 28%
         ),
-        #0f172a;
+        #000000;
 
-    color: #f8fafc;
+    color: #ffffff;
 }
 
 
@@ -52,7 +52,7 @@
 .dv-eyebrow {
     margin-bottom: 9px;
 
-    color: #60a5fa;
+    color: #8b95ff;
 
     font-family: "Courier New", monospace;
     font-size: 10px;
@@ -64,7 +64,7 @@
 .dv-header h1 {
     margin: 0 0 10px;
 
-    color: #f8fafc;
+    color: #ffffff;
 
     font-size: 36px;
     font-weight: 800;
@@ -75,7 +75,7 @@
 .dv-header p {
     margin: 0;
 
-    color: #94a3b8;
+    color: #a3a3a3;
 
     font-size: 15px;
     line-height: 1.6;
@@ -114,15 +114,15 @@
     background:
         linear-gradient(
             145deg,
-            rgba(17, 24, 39, 0.98),
-            rgba(15, 23, 42, 0.96)
+            rgba(12, 12, 12, 0.98),
+            rgba(10, 10, 10, 0.96)
         );
 
-    border: 1px solid #1e293b;
+    border: 1px solid #141414;
     border-radius: 14px;
 
     box-shadow:
-        0 10px 30px rgba(2, 6, 23, 0.18);
+        0 10px 30px rgba(0, 0, 0, 0.18);
 
     transition:
         transform 0.25s ease,
@@ -143,7 +143,7 @@
 
     border-radius: 50%;
 
-    background: rgba(37, 99, 235, 0.1);
+    background: rgba(44, 52, 128, 0.1);
 
     filter: blur(4px);
 }
@@ -151,10 +151,10 @@
 .dv-stat-card:hover {
     transform: translateY(-4px);
 
-    border-color: rgba(96, 165, 250, 0.3);
+    border-color: rgba(44, 52, 128, 0.3);
 
     box-shadow:
-        0 16px 35px rgba(2, 6, 23, 0.28);
+        0 16px 35px rgba(0, 0, 0, 0.28);
 }
 
 
@@ -177,7 +177,7 @@
 }
 
 .dv-stat-card:nth-child(1)::after {
-    background: #2563eb;
+    background: #2c3480;
 }
 
 .dv-stat-card:nth-child(2)::after {
@@ -185,15 +185,15 @@
 }
 
 .dv-stat-card:nth-child(3)::after {
-    background: #60a5fa;
+    background: #8b95ff;
 }
 
 .dv-stat-card:nth-child(4)::after {
-    background: #a78bfa;
+    background: #8b95ff;
 }
 
 .dv-stat-card:nth-child(5)::after {
-    background: #2563eb;
+    background: #2c3480;
 }
 
 
@@ -201,7 +201,7 @@
     position: relative;
     z-index: 1;
 
-    color: #64748b;
+    color: #737373;
 
     font-size: 10px;
     font-weight: 700;
@@ -215,7 +215,7 @@
     position: relative;
     z-index: 1;
 
-    color: #f8fafc;
+    color: #ffffff;
 
     font-family: "Courier New", monospace;
 
@@ -227,7 +227,7 @@
     position: relative;
     z-index: 1;
 
-    color: #64748b;
+    color: #737373;
 
     font-size: 11px;
 }
@@ -247,15 +247,15 @@
     background:
         linear-gradient(
             145deg,
-            rgba(17, 24, 39, 0.98),
-            rgba(15, 23, 42, 0.96)
+            rgba(12, 12, 12, 0.98),
+            rgba(10, 10, 10, 0.96)
         );
 
-    border: 1px solid #1e293b;
+    border: 1px solid #141414;
     border-radius: 14px;
 
     box-shadow:
-        0 10px 30px rgba(2, 6, 23, 0.16);
+        0 10px 30px rgba(0, 0, 0, 0.16);
 }
 
 
@@ -279,7 +279,7 @@
 
     margin-bottom: 5px;
 
-    color: #60a5fa;
+    color: #8b95ff;
 
     font-family: "Courier New", monospace;
 
@@ -292,7 +292,7 @@
 .dv-section-header h2 {
     margin: 0 0 6px;
 
-    color: #f8fafc;
+    color: #ffffff;
 
     font-size: 19px;
     font-weight: 700;
@@ -301,13 +301,13 @@
 .dv-section-header p {
     margin: 0;
 
-    color: #64748b;
+    color: #737373;
 
     font-size: 13px;
 }
 
 .dv-progress-percentage {
-    color: #60a5fa;
+    color: #8b95ff;
 
     font-family: "Courier New", monospace;
 
@@ -327,7 +327,7 @@
 
     overflow: hidden;
 
-    background: #1e293b;
+    background: #141414;
 
     border-radius: 999px;
 
@@ -345,13 +345,13 @@
     background:
         linear-gradient(
             90deg,
-            #2563eb,
-            #60a5fa,
+            #2c3480,
+            #8b95ff,
             #7c3aed
         );
 
     box-shadow:
-        0 0 15px rgba(37, 99, 235, 0.35);
+        0 0 15px rgba(44, 52, 128, 0.35);
 
     transition: width 0.6s ease;
 }
@@ -373,7 +373,7 @@
 }
 
 .dv-progress-actions > span {
-    color: #64748b;
+    color: #737373;
 
     font-size: 12px;
 }
@@ -411,35 +411,35 @@
     background:
         linear-gradient(
             135deg,
-            #2563eb,
+            #2c3480,
             #4f46e5
         );
 
     box-shadow:
-        0 5px 15px rgba(37, 99, 235, 0.2);
+        0 5px 15px rgba(44, 52, 128, 0.2);
 }
 
 .dv-primary-button:hover {
     transform: translateY(-2px);
 
     box-shadow:
-        0 8px 20px rgba(37, 99, 235, 0.3);
+        0 8px 20px rgba(44, 52, 128, 0.3);
 }
 
 .dv-secondary-button {
-    color: #93c5fd;
+    color: #8b95ff;
 
-    background: rgba(37, 99, 235, 0.08);
+    background: rgba(44, 52, 128, 0.08);
 
-    border: 1px solid rgba(96, 165, 250, 0.2);
+    border: 1px solid rgba(44, 52, 128, 0.2);
 }
 
 .dv-secondary-button:hover {
     transform: translateY(-2px);
 
-    background: rgba(37, 99, 235, 0.14);
+    background: rgba(44, 52, 128, 0.14);
 
-    border-color: rgba(96, 165, 250, 0.35);
+    border-color: rgba(44, 52, 128, 0.35);
 }
 
 
@@ -465,7 +465,7 @@
 
     padding: 18px;
 
-    background: rgba(15, 23, 42, 0.65);
+    background: rgba(10, 10, 10, 0.65);
 
     border: 1px solid rgba(30, 41, 59, 0.9);
 
@@ -481,7 +481,7 @@
     background: rgba(30, 41, 59, 0.5);
 
     border-color:
-        rgba(96, 165, 250, 0.25);
+        rgba(44, 52, 128, 0.25);
 
     transform: translateX(3px);
 }
@@ -509,7 +509,7 @@
 
     margin-bottom: 5px;
 
-    color: #60a5fa;
+    color: #8b95ff;
 
     font-family: "Courier New", monospace;
 
@@ -523,7 +523,7 @@
 .dv-attempt-info p {
     margin: 4px 0 0;
 
-    color: #64748b;
+    color: #737373;
 
     font-size: 12px;
 }
@@ -546,7 +546,7 @@
 }
 
 .dv-attempt-score strong {
-    color: #60a5fa;
+    color: #8b95ff;
 
     font-family: "Courier New", monospace;
 
@@ -554,7 +554,7 @@
 }
 
 .dv-attempt-score span {
-    color: #94a3b8;
+    color: #a3a3a3;
 
     font-family: "Courier New", monospace;
 
@@ -571,7 +571,7 @@
 
     text-align: center;
 
-    background: rgba(15, 23, 42, 0.4);
+    background: rgba(10, 10, 10, 0.4);
 
     border: 1px dashed rgba(71, 85, 105, 0.5);
 
@@ -591,11 +591,11 @@
 
     border-radius: 50%;
 
-    color: #60a5fa;
+    color: #8b95ff;
 
-    background: rgba(37, 99, 235, 0.1);
+    background: rgba(44, 52, 128, 0.1);
 
-    border: 1px solid rgba(96, 165, 250, 0.2);
+    border: 1px solid rgba(44, 52, 128, 0.2);
 
     font-size: 18px;
 }
@@ -611,7 +611,7 @@
 .dv-empty-state p {
     margin: 0 0 18px;
 
-    color: #64748b;
+    color: #737373;
 
     font-size: 13px;
 }
@@ -637,7 +637,7 @@
 .dv-loading h2 {
     margin: 0 0 8px;
 
-    color: #f8fafc;
+    color: #ffffff;
 
     font-size: 20px;
 }
@@ -645,7 +645,7 @@
 .dv-loading p {
     margin: 0;
 
-    color: #64748b;
+    color: #737373;
 
     font-size: 13px;
 }
@@ -656,9 +656,9 @@
 
     margin-bottom: 20px;
 
-    border: 3px solid #1e293b;
+    border: 3px solid #141414;
 
-    border-top-color: #60a5fa;
+    border-top-color: #8b95ff;
 
     border-radius: 50%;
 
@@ -719,7 +719,7 @@
 .dv-error h1 {
     margin: 0 0 10px;
 
-    color: #f8fafc;
+    color: #ffffff;
 
     font-size: 26px;
 }

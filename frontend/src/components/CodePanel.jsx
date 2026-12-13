@@ -1,5 +1,5 @@
 
-function CodePanel({ algorithmId, step }) {
+function CodePanel({ algorithmId, step, customCode = null }) {
   const codeByAlgorithm = {
     bubbleSort: {
       fileName: "bubbleSort.js",
@@ -230,9 +230,160 @@ function CodePanel({ algorithmId, step }) {
         notFound: 21,
       },
     },
+
+    countingSort: {
+      fileName: "countingSort.js",
+      lines: [
+        "function countingSort(arr) {",
+        "  const max = Math.max(...arr), count = new Array(max + 1).fill(0);",
+        "  for (let i = 0; i < arr.length; i++) count[arr[i]]++;",
+        "  let idx = 0;",
+        "  for (let v = 0; v <= max; v++)",
+        "    while (count[v]-- > 0) arr[idx++] = v;",
+        "  return arr;",
+        "}",
+      ],
+      activeLines: { compare: 3, overwrite: 6, sorted: 6 },
+    },
+
+    radixSort: {
+      fileName: "radixSort.js",
+      lines: [
+        "function radixSort(arr) {",
+        "  const max = Math.max(...arr);",
+        "  for (let exp = 1; Math.floor(max / exp) > 0; exp *= 10) {",
+        "    countingSortByDigit(arr, exp);",
+        "  }",
+        "  return arr;",
+        "}",
+      ],
+      activeLines: { compare: 4, overwrite: 4, sorted: 6 },
+    },
+
+    shellSort: {
+      fileName: "shellSort.js",
+      lines: [
+        "function shellSort(arr) {",
+        "  for (let gap = arr.length >> 1; gap > 0; gap >>= 1) {",
+        "    for (let i = gap; i < arr.length; i++) {",
+        "      for (let j = i; j >= gap && arr[j - gap] > arr[j]; j -= gap)",
+        "        [arr[j - gap], arr[j]] = [arr[j], arr[j - gap]];",
+        "    }",
+        "  }",
+        "}",
+      ],
+      activeLines: { compare: 4, swap: 5, sorted: 7 },
+    },
+
+    cocktailSort: {
+      fileName: "cocktailSort.js",
+      lines: [
+        "function cocktailSort(arr) {",
+        "  let start = 0, end = arr.length - 1;",
+        "  while (start < end) {",
+        "    for (let i = start; i < end; i++) if (arr[i] > arr[i + 1]) swap(i, i + 1);",
+        "    end--;",
+        "    for (let i = end; i > start; i--) if (arr[i - 1] > arr[i]) swap(i - 1, i);",
+        "    start++;",
+        "  }",
+        "}",
+      ],
+      activeLines: { compare: 4, swap: 6, sorted: 7 },
+    },
+
+    jumpSearch: {
+      fileName: "jumpSearch.js",
+      lines: [
+        "function jumpSearch(arr, target) {",
+        "  const step = Math.floor(Math.sqrt(arr.length));",
+        "  let prev = 0, curr = step;",
+        "  while (prev < arr.length && arr[Math.min(curr, arr.length) - 1] < target) {",
+        "    prev = curr; curr += step;",
+        "  }",
+        "  for (let i = prev; i < Math.min(curr, arr.length); i++)",
+        "    if (arr[i] === target) return i;",
+        "  return -1;",
+        "}",
+      ],
+      activeLines: { range: 4, compare: 7, found: 8, notFound: 9 },
+    },
+
+    interpolationSearch: {
+      fileName: "interpolationSearch.js",
+      lines: [
+        "function interpolationSearch(arr, target) {",
+        "  let low = 0, high = arr.length - 1;",
+        "  while (low <= high && target >= arr[low] && target <= arr[high]) {",
+        "    const pos = low + Math.floor(((target - arr[low]) * (high - low)) / (arr[high] - arr[low]));",
+        "    if (arr[pos] === target) return pos;",
+        "    if (arr[pos] < target) low = pos + 1; else high = pos - 1;",
+        "  }",
+        "  return -1;",
+        "}",
+      ],
+      activeLines: { range: 4, compare: 5, found: 5, searchRight: 6, searchLeft: 6, notFound: 8 },
+    },
+
+    exponentialSearch: {
+      fileName: "exponentialSearch.js",
+      lines: [
+        "function exponentialSearch(arr, target) {",
+        "  if (arr[0] === target) return 0;",
+        "  let bound = 1;",
+        "  while (bound < arr.length && arr[bound] <= target) bound *= 2;",
+        "  return binarySearch(arr, target, bound >> 1, Math.min(bound, arr.length - 1));",
+        "}",
+      ],
+      activeLines: { range: 4, compare: 5, found: 5, searchRight: 5, searchLeft: 5, notFound: 5 },
+    },
+
+    ternarySearch: {
+      fileName: "ternarySearch.js",
+      lines: [
+        "function ternarySearch(arr, target) {",
+        "  let l = 0, r = arr.length - 1;",
+        "  while (l <= r) {",
+        "    const m1 = l + Math.floor((r - l) / 3), m2 = r - Math.floor((r - l) / 3);",
+        "    if (arr[m1] === target) return m1; if (arr[m2] === target) return m2;",
+        "    if (target < arr[m1]) r = m1 - 1; else if (target > arr[m2]) l = m2 + 1;",
+        "    else { l = m1 + 1; r = m2 - 1; }",
+        "  }",
+        "  return -1;",
+        "}",
+      ],
+      activeLines: { range: 4, compare: 5, found: 5, searchLeft: 6, searchRight: 6, notFound: 9 },
+    },
+
+    quickSelect: {
+      fileName: "quickSelect.js",
+      lines: [
+        "function quickSelect(arr, k) {",
+        "  let l = 0, r = arr.length - 1;",
+        "  while (l <= r) {",
+        "    const pi = partition(arr, l, r);",
+        "    if (pi === k) return arr[pi];",
+        "    if (pi < k) l = pi + 1; else r = pi - 1;",
+        "  }",
+        "}",
+      ],
+      activeLines: { pivot: 4, compare: 4, swap: 4, found: 5 },
+    },
+
+    fisherYates: {
+      fileName: "fisherYates.js",
+      lines: [
+        "function fisherYates(arr) {",
+        "  for (let i = arr.length - 1; i > 0; i--) {",
+        "    const j = Math.floor(Math.random() * (i + 1));",
+        "    [arr[i], arr[j]] = [arr[j], arr[i]];",
+        "  }",
+        "}",
+      ],
+      activeLines: { compare: 3, swap: 4, sorted: 2 },
+    },
   };
 
-  const selectedCode = codeByAlgorithm[algorithmId];
+  const selectedCode = customCode || codeByAlgorithm[algorithmId];
 
   function colorCode(line) {
     return line.split(

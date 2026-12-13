@@ -50,23 +50,27 @@ public class JwtService {
     }
 
     public String extractEmail(String token) {
-
         return getClaims(token).getSubject();
     }
 
-    public boolean isTokenValid(String token, String email) {
-
-        String extractedEmail = extractEmail(token);
-
-        return extractedEmail.equals(email)
-                && !isTokenExpired(token);
+    /**
+     * Parses and verifies a JWT signature once so callers can inspect claims without re-parsing.
+     */
+    public Claims parseClaims(String token) {
+        return getClaims(token);
     }
 
-    private boolean isTokenExpired(String token) {
+    public boolean isTokenValid(String token, String email) {
+        Claims claims = getClaims(token);
+        return isClaimsValid(claims, email);
+    }
 
-        return getClaims(token)
-                .getExpiration()
-                .before(new Date());
+    public boolean isClaimsValid(Claims claims, String email) {
+        String extractedEmail = claims.getSubject();
+        Date expiration = claims.getExpiration();
+        return extractedEmail != null
+                && extractedEmail.equals(email)
+                && (expiration == null || !expiration.before(new Date()));
     }
 
     private Claims getClaims(String token) {

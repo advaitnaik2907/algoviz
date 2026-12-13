@@ -8,15 +8,15 @@
   background:
     radial-gradient(
       circle at 15% 10%,
-      rgba(108, 99, 255, 0.08),
+      rgba(44, 52, 128, 0.08),
       transparent 30%
     ),
     radial-gradient(
       circle at 85% 35%,
-      rgba(108, 99, 255, 0.05),
+      rgba(44, 52, 128, 0.05),
       transparent 28%
     ),
-    #0b1020;
+    #000000;
 
   color: #ffffff;
   box-sizing: border-box;
@@ -41,12 +41,12 @@
   gap: 10px;
   margin-bottom: 55px;
 
-  color: #68738b;
+  color: #737373;
   font-size: 13px;
 }
 
 .lesson-breadcrumb a {
-  color: #8f88ff;
+  color: #8b95ff;
   text-decoration: none;
   transition: color 0.2s ease;
 }
@@ -56,7 +56,7 @@
 }
 
 .lesson-breadcrumb span:last-child {
-  color: #9ba5bd;
+  color: #a3a3a3;
 }
 
 
@@ -76,11 +76,11 @@
   padding: 7px 12px;
   margin-bottom: 18px;
 
-  border: 1px solid rgba(108, 99, 255, 0.3);
+  border: 1px solid rgba(44, 52, 128, 0.3);
   border-radius: 999px;
 
-  background: rgba(108, 99, 255, 0.08);
-  color: #8f88ff;
+  background: rgba(44, 52, 128, 0.08);
+  color: #8b95ff;
 
   font-size: 10px;
   font-weight: 700;
@@ -103,7 +103,7 @@
   max-width: 760px;
   margin: 22px 0 0;
 
-  color: #9ba5bd;
+  color: #a3a3a3;
 
   font-size: 16px;
   line-height: 1.75;
@@ -144,13 +144,13 @@
 
 .complexity-card:hover {
   transform: translateY(-2px);
-  border-color: rgba(108, 99, 255, 0.35);
+  border-color: rgba(44, 52, 128, 0.35);
 }
 
 .complexity-card span {
   margin-bottom: 9px;
 
-  color: #66718a;
+  color: #737373;
 
   font-size: 9px;
   font-weight: 700;
@@ -187,7 +187,7 @@
 .lesson-section-heading > span {
   flex-shrink: 0;
 
-  color: #6c63ff;
+  color: #8b95ff;
 
   font-size: 12px;
   font-weight: 800;
@@ -240,7 +240,7 @@
 
 .lesson-step:hover {
   background: rgba(24, 31, 53, 0.95);
-  border-color: rgba(108, 99, 255, 0.25);
+  border-color: rgba(44, 52, 128, 0.25);
   transform: translateX(3px);
 }
 
@@ -254,9 +254,9 @@
 
   border-radius: 9px;
 
-  background: rgba(108, 99, 255, 0.1);
+  background: rgba(44, 52, 128, 0.1);
 
-  color: #8f88ff;
+  color: #8b95ff;
 
   font-size: 11px;
   font-weight: 700;
@@ -307,7 +307,7 @@
 }
 
 .example-block span {
-  color: #66718a;
+  color: #737373;
 
   font-size: 9px;
   font-weight: 700;
@@ -330,7 +330,7 @@
   align-items: center;
   justify-content: center;
 
-  color: #6c63ff;
+  color: #8b95ff;
 
   font-size: 25px;
   font-weight: 700;
@@ -372,9 +372,9 @@
 
   border-radius: 50%;
 
-  background: rgba(108, 99, 255, 0.12);
+  background: rgba(44, 52, 128, 0.12);
 
-  color: #8f88ff;
+  color: #8b95ff;
 
   font-size: 12px;
   font-weight: 800;
@@ -408,13 +408,13 @@
 
   box-sizing: border-box;
 
-  border: 1px solid rgba(108, 99, 255, 0.2);
+  border: 1px solid rgba(44, 52, 128, 0.2);
   border-radius: 18px;
 
   background:
     linear-gradient(
       135deg,
-      rgba(108, 99, 255, 0.12),
+      rgba(44, 52, 128, 0.12),
       rgba(18, 25, 44, 0.9)
     );
 }
@@ -424,7 +424,7 @@
 }
 
 .lesson-cta-content > span {
-  color: #8f88ff;
+  color: #8b95ff;
 
   font-size: 10px;
   font-weight: 700;
@@ -464,7 +464,7 @@
 
   border-radius: 9px;
 
-  background: #6c63ff;
+  background: #2c3480;
 
   color: #ffffff;
 
@@ -474,7 +474,7 @@
   font-weight: 700;
 
   box-shadow:
-    0 8px 25px rgba(108, 99, 255, 0.22);
+    0 8px 25px rgba(44, 52, 128, 0.22);
 
   transition:
     transform 0.2s ease,
@@ -485,10 +485,10 @@
 .lesson-visualize-button:hover {
   transform: translateY(-2px);
 
-  background: #786fff;
+  background: #3b45a3;
 
   box-shadow:
-    0 12px 30px rgba(108, 99, 255, 0.3);
+    0 12px 30px rgba(44, 52, 128, 0.3);
 }
 
 .lesson-visualize-button span:last-child {
@@ -529,7 +529,7 @@
 .lesson-not-found p {
   margin: 0 0 25px;
 
-  color: #8994ad;
+  color: #a3a3a3;
 
   font-size: 15px;
 }
@@ -541,7 +541,7 @@
 
   border-radius: 8px;
 
-  background: #6c63ff;
+  background: #2c3480;
 
   color: #ffffff;
 

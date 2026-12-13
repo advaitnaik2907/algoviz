@@ -1,6 +1,7 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { API_BASE_URL } from "../config";
+import { clearSession, getToken } from "../utils/auth";
 import "./Progress.css";
 
 
@@ -11,12 +12,9 @@ function Progress() {
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");
 
-    const fetchProgress = async () => {
+    const loadProgress = useCallback(async () => {
         try {
-            setLoading(true);
-            setError("");
-
-            const token = localStorage.getItem("token");
+            const token = getToken();
 
             const response = await fetch(
                 `${API_BASE_URL}/api/progress`,
@@ -28,6 +26,12 @@ function Progress() {
                     },
                 }
             );
+
+            if (response.status === 401) {
+                clearSession();
+                setError("Your session has expired. Please login again.");
+                return;
+            }
 
             if (!response.ok) {
                 throw new Error("Failed to load progress");
@@ -41,11 +45,26 @@ function Progress() {
         } finally {
             setLoading(false);
         }
+    }, []);
+
+    const handleRetry = () => {
+        setLoading(true);
+        setError("");
+        loadProgress();
     };
 
     useEffect(() => {
-        fetchProgress();
-    }, []);
+        let active = true;
+        const run = async () => {
+            if (active) {
+                await loadProgress();
+            }
+        };
+        run();
+        return () => {
+            active = false;
+        };
+    }, [loadProgress]);
 
     const formatScore = (score) => {
         return Number(score).toFixed(1).replace(".0", "");
@@ -78,7 +97,7 @@ function Progress() {
 
                     <button
                         className="pv-primary-button"
-                        onClick={fetchProgress}
+                        onClick={handleRetry}
                     >
                         Try Again
                     </button>

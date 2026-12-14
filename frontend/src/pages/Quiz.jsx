@@ -628,6 +628,58 @@ function Quiz() {
                             Dashboard
                         </button>
                     </div>
+
+                    {Array.isArray(result.breakdown) && result.breakdown.length > 0 && (
+                        <div className="quiz-review-section">
+                            <h3>Answer Review</h3>
+                            <div className="quiz-review-list">
+                                {result.breakdown.map((item, idx) => (
+                                    <div
+                                        key={item.questionId || idx}
+                                        className={`quiz-review-item ${
+                                            item.correct ? "correct" : "incorrect"
+                                        }`}
+                                    >
+                                        <div className="quiz-review-top">
+                                            <span className="quiz-review-num">
+                                                Q{idx + 1}
+                                            </span>
+                                            <span
+                                                className={`quiz-review-badge ${
+                                                    item.correct ? "correct" : "incorrect"
+                                                }`}
+                                            >
+                                                {item.correct ? "Correct" : "Incorrect"}
+                                            </span>
+                                        </div>
+
+                                        <p className="quiz-review-question">
+                                            {item.question}
+                                        </p>
+
+                                        <div className="quiz-review-answers">
+                                            <div>
+                                                <span>Your Answer:</span>{" "}
+                                                <strong>
+                                                    {item.selectedAnswer
+                                                        ? `${item.selectedAnswer}. ${item.selectedText || ""}`
+                                                        : "Not answered"}
+                                                </strong>
+                                            </div>
+                                            {!item.correct && (
+                                                <div className="quiz-review-correct-line">
+                                                    <span>Correct Answer:</span>{" "}
+                                                    <strong>
+                                                        {item.correctAnswer}. {item.correctText}
+                                                    </strong>
+                                                </div>
+                                            )}
+                                        </div>
+                                    </div>
+                                ))}
+                            </div>
+                        </div>
+                    )}
                 </div>
             </div>
         );

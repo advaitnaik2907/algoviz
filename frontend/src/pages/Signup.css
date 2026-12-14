@@ -2,7 +2,8 @@
   margin-bottom: 15px;
   padding: 10px 12px;
   border-radius: 8px;
-  background: #ecfdf5;
-  color: #059669;
+  background: rgba(34, 197, 94, 0.14);
+  border: 1px solid rgba(34, 197, 94, 0.35);
+  color: #86efac;
   font-size: 13px;
 }

@@ -2,7 +2,22 @@
 // ENGINES: GREEDY, DYNAMIC PROGRAMMING, STRINGS, MATH, TREE/OFFLINE
 // =========================================================
 
-export function createAlgoAInitialState(id) {
+function computeLps(pat) {
+  const lps = Array(pat.length).fill(0);
+  let len = 0;
+  for (let i = 1; i < pat.length; ) {
+    if (pat[i] === pat[len]) {
+      lps[i++] = ++len;
+    } else if (len > 0) {
+      len = lps[len - 1];
+    } else {
+      lps[i++] = 0;
+    }
+  }
+  return lps;
+}
+
+export function createAlgoAInitialState(id, custom = {}) {
   switch (id) {
     case "activitySelection":
       return {
@@ -41,50 +56,80 @@ export function createAlgoAInitialState(id) {
         ],
         merged: [],
       };
-    case "kadane":
-      return { arr: [-2, 1, -3, 4, -1, 2, 1, -5, 4], cursor: -1, curr: 0, best: -2 };
-    case "lis":
-      return { arr: [10, 9, 2, 5, 3, 7, 101, 18], dp: [1, 1, 1, 1, 1, 1, 1, 1], cursor: -1 };
-    case "coinChange":
-      return { coins: [1, 3, 4], amount: 6, dp: [0, "∞", "∞", "∞", "∞", "∞", "∞"], cursor: -1 };
-    case "knapsack01":
+    case "kadane": {
+      const arr = custom.arr?.length ? custom.arr : [-2, 1, -3, 4, -1, 2, 1, -5, 4];
+      return { arr, cursor: -1, curr: 0, best: arr[0] };
+    }
+    case "lis": {
+      const arr = custom.arr?.length ? custom.arr : [10, 9, 2, 5, 3, 7, 101, 18];
+      return { arr, dp: Array(arr.length).fill(1), cursor: -1 };
+    }
+    case "coinChange": {
+      const coins = custom.coins?.length ? custom.coins : [1, 3, 4];
+      const amount = Math.max(1, Math.min(Number(custom.amount) || 6, 15));
+      return { coins, amount, dp: Array(amount + 1).fill("∞").map((v, i) => (i === 0 ? 0 : v)), cursor: -1 };
+    }
+    case "knapsack01": {
+      const W = Math.max(2, Math.min(Number(custom.amount) || 6, 10));
       return {
         wt: [1, 2, 3, 4],
         val: [1, 6, 10, 12],
-        W: 6,
-        dp: Array.from({ length: 5 }, () => Array(7).fill(0)),
+        W,
+        dp: Array.from({ length: 5 }, () => Array(W + 1).fill(0)),
         activeCell: null,
       };
-    case "lcs":
+    }
+    case "lcs": {
+      const a = (custom.strA || "ABCBD").toUpperCase().slice(0, 8);
+      const b = (custom.strB || "BDCAB").toUpperCase().slice(0, 8);
       return {
-        a: "ABCBD",
-        b: "BDCAB",
-        dp: Array.from({ length: 6 }, () => Array(6).fill(0)),
+        a,
+        b,
+        dp: Array.from({ length: a.length + 1 }, () => Array(b.length + 1).fill(0)),
         activeCell: null,
       };
-    case "editDistance":
+    }
+    case "editDistance": {
+      const a = (custom.strA || "CAT").toUpperCase().slice(0, 8);
+      const b = (custom.strB || "CUTS").toUpperCase().slice(0, 8);
       return {
-        a: "CAT",
-        b: "CUTS",
-        dp: Array.from({ length: 4 }, (_, i) =>
-          Array.from({ length: 5 }, (_, j) => (i === 0 ? j : j === 0 ? i : 0))
+        a,
+        b,
+        dp: Array.from({ length: a.length + 1 }, (_, i) =>
+          Array.from({ length: b.length + 1 }, (_, j) => (i === 0 ? j : j === 0 ? i : 0))
         ),
         activeCell: null,
       };
-    case "kmp":
-      return { text: "ABABDABACDABABCABAB", pat: "ABABCABAB", lps: [0, 0, 1, 2, 0, 1, 2, 3, 4], i: 0, j: 0, hits: [] };
-    case "rabinKarp":
-      return { text: "GEEKSFORGEEKS", pat: "GEEK", winStart: -1, hits: [] };
-    case "zAlgorithm":
-      return { combined: "aba$abacaba", z: Array(11).fill(0), cursor: -1, hits: [] };
-    case "manacher":
-      return { transformed: "#b#a#b#a#d#", p: Array(11).fill(0), center: 0, right: 0, bestCenter: 0 };
-    case "sieve":
-      return { n: 30, prime: Array(31).fill(true).map((_, i) => i >= 2), active: null, crossing: null };
+    }
+    case "kmp": {
+      const text = (custom.text || "ABABDABACDABABCABAB").toUpperCase().slice(0, 26);
+      const pat = (custom.pat || "ABABCABAB").toUpperCase().slice(0, 12);
+      return { text, pat, lps: computeLps(pat), i: 0, j: 0, hits: [] };
+    }
+    case "rabinKarp": {
+      const text = (custom.text || "GEEKSFORGEEKS").toUpperCase().slice(0, 26);
+      const pat = (custom.pat || "GEEK").toUpperCase().slice(0, 12);
+      return { text, pat, winStart: -1, hits: [] };
+    }
+    case "zAlgorithm": {
+      const pat = (custom.pat || "aba").slice(0, 10);
+      const text = (custom.text || "abacaba").slice(0, 18);
+      const combined = `${pat}$${text}`;
+      return { patLen: pat.length, combined, z: Array(combined.length).fill(0), cursor: -1, hits: [] };
+    }
+    case "manacher": {
+      const raw = (custom.text || "babad").slice(0, 12);
+      const transformed = `#${raw.split("").join("#")}#`;
+      return { transformed, p: Array(transformed.length).fill(0), center: 0, right: 0, bestCenter: 0 };
+    }
+    case "sieve": {
+      const n = Math.max(5, Math.min(Number(custom.n) || 30, 60));
+      return { n, prime: Array(n + 1).fill(true).map((_, i) => i >= 2), active: null, crossing: null };
+    }
     case "euclideanGcd":
-      return { a: 252, b: 105, history: [] };
+      return { a: Number(custom.a) || 252, b: Number(custom.b) || 105, history: [] };
     case "bitManipulation":
-      return { num: 42, count: 0, cleared: [] };
+      return { num: Math.max(0, Number(custom.num) || 42), count: 0, cleared: [] };
     case "binaryLifting":
       return {
         nodes: [0, 1, 2, 3, 4, 5, 6],
@@ -320,6 +365,7 @@ export function buildAlgoASteps(id, state, arg = null) {
 
   if (id === "zAlgorithm") {
     const s = state.combined;
+    const patLen = state.patLen || 3;
     const z = Array(s.length).fill(0);
     const hits = [];
     const steps = [];
@@ -327,8 +373,8 @@ export function buildAlgoASteps(id, state, arg = null) {
       if (i <= r) z[i] = Math.min(r - i + 1, z[i - l]);
       while (i + z[i] < s.length && s[z[i]] === s[i + z[i]]) z[i]++;
       if (i + z[i] - 1 > r) { l = i; r = i + z[i] - 1; }
-      if (z[i] === 3) hits.push(i);
-      steps.push({ type: "extend", state: { combined: s, z: [...z], cursor: i, hits: [...hits] }, message: `Z[${i}] = ${z[i]} (Z-box [${l}..${r}])` });
+      if (z[i] === patLen) hits.push(i);
+      steps.push({ type: "extend", state: { patLen, combined: s, z: [...z], cursor: i, hits: [...hits] }, message: `Z[${i}] = ${z[i]} (Z-box [${l}..${r}])` });
     }
     return steps;
   }

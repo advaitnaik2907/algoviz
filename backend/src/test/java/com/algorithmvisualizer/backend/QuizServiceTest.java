@@ -75,6 +75,11 @@ class QuizServiceTest {
         assertEquals(1, result.getScore());
         assertEquals(2, result.getTotalQuestions());
         assertEquals(50.0, result.getPercentage(), 0.001);
+        assertEquals(2, result.getBreakdown().size());
+        assertTrue(result.getBreakdown().get(0).isCorrect());
+        assertEquals("A", result.getBreakdown().get(0).getCorrectAnswer());
+        assertEquals("C", result.getBreakdown().get(1).getCorrectAnswer());
+        assertEquals("D", result.getBreakdown().get(1).getSelectedAnswer());
 
         QuizResultResponse emptyResult = quizService.submitQuiz(1L, new QuizSubmitRequest(), user);
         assertEquals(0, emptyResult.getScore());

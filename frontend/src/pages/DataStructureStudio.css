@@ -555,3 +555,12 @@
   flex-direction: column;
   gap: 6px;
 }
+
+
+.ds-input-wrap {
+  flex-wrap: wrap;
+}
+
+.ds-input-group input.ds-wide-input {
+  width: 190px;
+}

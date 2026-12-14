@@ -366,10 +366,10 @@
 
   transform: rotateY(-4deg);
 
-  transition: transform 0.4s ease;
+  transition: transform 0.35s ease;
 }
 
-.hero-window:hover {
+.hero-visual:hover .hero-window {
   transform: rotateY(0deg) translateY(-5px);
 }
 

@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Link, useLocation, useNavigate, useParams, useSearchParams } from "react-router-dom";
 import Sidebar from "../components/Sidebar";
 import ArrayBars from "../components/ArrayBars";
@@ -12,23 +12,19 @@ import AnimationStatus from "../components/AnimationStatus";
 import AlgoStudioVisualizer from "../components/visualizers/AlgoStudioVisualizer";
 import { algorithms } from "../data/algorithms";
 import { learningData } from "../data/learningData";
+import { computeArrayVisualState, generatePresetArray } from "../utils/arrayReplay";
 import "./AlgorithmLearnPage.css";
 import "./DataStructureStudio.css";
 
-function generateRandomArray(size = 30) {
-  return Array.from({ length: size }, () => Math.floor(Math.random() * 90) + 10);
-}
-
 function AlgorithmStudioInner({ initialAlgorithm }) {
-  const navigate = useNavigate();
-  const location = useLocation();
-  const [, setSearchParams] = useSearchParams();
-
   const [arraySize, setArraySize] = useState(30);
   const [target, setTarget] = useState("");
-  const [array, setArray] = useState(() => generateRandomArray(30));
+  const [kIndex, setKIndex] = useState("15");
+  const [baseArray, setBaseArray] = useState(() => generatePresetArray(30, "random"));
+  const [customArrayText, setCustomArrayText] = useState("");
+  const [customArrayError, setCustomArrayError] = useState("");
 
-  const [selectedAlgorithm, setSelectedAlgorithm] = useState(initialAlgorithm);
+  const selectedAlgorithm = initialAlgorithm;
   const currentAlgorithm = algorithms[selectedAlgorithm];
   const lesson = learningData[selectedAlgorithm] || currentAlgorithm;
   const isArrayAlgo = !currentAlgorithm.renderer || currentAlgorithm.renderer === "array";
@@ -40,60 +36,71 @@ function AlgorithmStudioInner({ initialAlgorithm }) {
   const [steps, setSteps] = useState([]);
   const [currentStep, setCurrentStep] = useState(0);
 
-  const [activeIndices, setActiveIndices] = useState([]);
-  const [sortedIndices, setSortedIndices] = useState([]);
-  const [pivotIndex, setPivotIndex] = useState(null);
-  const [foundIndex, setFoundIndex] = useState(null);
-  const [minimumIndex, setMinimumIndex] = useState(null);
+  const visual = useMemo(
+    () => computeArrayVisualState(baseArray, steps, currentStep),
+    [baseArray, steps, currentStep]
+  );
 
-  const [searchRange, setSearchRange] = useState(null);
-  const [searchMiddle, setSearchMiddle] = useState(null);
-  const [searchLeft, setSearchLeft] = useState(null);
-  const [searchRight, setSearchRight] = useState(null);
-
-  const resetVisualState = () => {
-    setSteps([]);
-    setCurrentStep(0);
-    setSortedIndices([]);
-    setActiveIndices([]);
-    setPivotIndex(null);
-    setFoundIndex(null);
-    setMinimumIndex(null);
-    setSearchRange(null);
-    setSearchMiddle(null);
-    setSearchLeft(null);
-    setSearchRight(null);
-  };
-
-  const handleStart = () => {
-    if (isRunning || !currentAlgorithm?.run) {
-      return;
-    }
-
+  const buildArraySteps = () => {
     setSearchError("");
-    let algorithmSteps;
-
     if (currentAlgorithm.category === "Searching") {
       if (target.trim() === "") {
         setSearchError("Please enter a target value.");
-        return;
+        return null;
       }
-
       const targetValue = Number(target);
       if (selectedAlgorithm !== "linearSearch") {
-        const sortedArray = [...array].sort((a, b) => a - b);
-        setArray(sortedArray);
-        algorithmSteps = currentAlgorithm.run(sortedArray, targetValue);
-      } else {
-        algorithmSteps = currentAlgorithm.run(array, targetValue);
+        const sortedArray = [...baseArray].sort((a, b) => a - b);
+        setBaseArray(sortedArray);
+        return currentAlgorithm.run(sortedArray, targetValue);
       }
-    } else {
-      algorithmSteps = currentAlgorithm.run(array);
+      return currentAlgorithm.run(baseArray, targetValue);
     }
 
-    resetVisualState();
-    setSteps(algorithmSteps);
-    setIsRunning(algorithmSteps.length > 0);
+    if (selectedAlgorithm === "quickSelect") {
+      const k = Math.max(0, Math.min(Number(kIndex) || 0, baseArray.length - 1));
+      return currentAlgorithm.run(baseArray, k);
+    }
+
+    return currentAlgorithm.run(baseArray);
+  };
+
+  const handleStart = () => {
+    if (isRunning || !currentAlgorithm?.run) return;
+    const generated = buildArraySteps();
+    if (!generated) return;
+    setSteps(generated);
+    setCurrentStep(0);
+    setIsRunning(generated.length > 0);
+  };
+
+  const handlePauseResume = () => {
+    if (steps.length === 0) return;
+    if (currentStep >= steps.length) {
+      setCurrentStep(0);
+      setIsRunning(true);
+      return;
+    }
+    setIsRunning((prev) => !prev);
+  };
+
+  const handleStepForward = () => {
+    if (isRunning) return;
+    if (steps.length === 0) {
+      const generated = buildArraySteps();
+      if (!generated || generated.length === 0) return;
+      setSteps(generated);
+      setCurrentStep(1);
+      return;
+    }
+    if (currentStep < steps.length) {
+      setCurrentStep((prev) => prev + 1);
+    }
+  };
+
+  const handleStepBack = () => {
+    if (isRunning || currentStep <= 0) return;
+    setCurrentStep((prev) => Math.max(0, prev - 1));
   };
 
   useEffect(() => {
@@ -101,56 +108,7 @@ function AlgorithmStudioInner({ initialAlgorithm }) {
       return;
     }
 
-    const step = steps[currentStep];
     const timer = setTimeout(() => {
-      if (step.type === "compare") {
-        setActiveIndices(step.indices);
-      } else if (step.type === "swap") {
-        setArray(step.array);
-        setActiveIndices(step.indices);
-      } else if (step.type === "overwrite") {
-        setArray(step.array);
-        setActiveIndices([step.index]);
-      } else if (step.type === "pivot") {
-        setPivotIndex(step.index);
-        setActiveIndices([]);
-      } else if (step.type === "minimum") {
-        setMinimumIndex(step.index);
-        setActiveIndices([]);
-      } else if (step.type === "sorted") {
-        setActiveIndices([]);
-        setMinimumIndex(null);
-        setSortedIndices((prev) =>
-          prev.includes(step.index) ? prev : [...prev, step.index]
-        );
-      } else if (step.type === "sortedRange") {
-        const range = [];
-        for (let i = step.start; i <= step.end; i++) {
-          range.push(i);
-        }
-        setSortedIndices((prev) => [...new Set([...prev, ...range])]);
-        setActiveIndices([]);
-      } else if (step.type === "found") {
-        setFoundIndex(step.index);
-        setActiveIndices([step.index]);
-        setSearchMiddle(null);
-      } else if (step.type === "notFound") {
-        setActiveIndices([]);
-        setSearchMiddle(null);
-      } else if (step.type === "range") {
-        setSearchRange({ left: step.left, right: step.right });
-        setSearchLeft(step.left);
-        setSearchMiddle(step.middle);
-        setSearchRight(step.right);
-        setActiveIndices([]);
-      } else if (step.type === "searchLeft" || step.type === "searchRight") {
-        setSearchRange({ left: step.left, right: step.right });
-        setSearchLeft(step.left);
-        setSearchRight(step.right);
-        setSearchMiddle(null);
-        setActiveIndices([]);
-      }
-
       const nextStep = currentStep + 1;
       setCurrentStep(nextStep);
       if (nextStep >= steps.length) {
@@ -163,51 +121,99 @@ function AlgorithmStudioInner({ initialAlgorithm }) {
 
   const handleGenerate = () => {
     setIsRunning(false);
-    resetVisualState();
-    setArray(generateRandomArray(arraySize));
+    setSteps([]);
+    setCurrentStep(0);
+    setSearchError("");
+    setCustomArrayError("");
+    setBaseArray(generatePresetArray(arraySize, "random"));
+  };
+
+  const handlePreset = (preset) => {
+    if (isRunning) return;
+    setSteps([]);
+    setCurrentStep(0);
+    setSearchError("");
+    setCustomArrayError("");
+    setBaseArray(generatePresetArray(arraySize, preset));
+  };
+
+  const handleScrub = (stepNum) => {
+    if (isRunning || steps.length === 0) return;
+    setCurrentStep(Math.max(0, Math.min(stepNum, steps.length)));
   };
 
   const handleArraySizeChange = (newSize) => {
     if (isRunning) return;
     setArraySize(newSize);
-    resetVisualState();
+    setSteps([]);
+    setCurrentStep(0);
     setSearchError("");
-    setArray(generateRandomArray(newSize));
+    setCustomArrayError("");
+    setBaseArray(generatePresetArray(newSize, "random"));
   };
 
-  const handleSelectAlgorithm = (algorithmId) => {
+  const handleApplyCustomArray = () => {
     if (isRunning) return;
-    setSelectedAlgorithm(algorithmId);
-    setSpecialStep(null);
-    resetVisualState();
-    setSearchError("");
+    const tokens = customArrayText
+      .split(/[\s,]+/)
+      .map((s) => s.trim())
+      .filter(Boolean);
 
-    if (
-      location.pathname.startsWith("/algorithms/") ||
-      location.pathname.startsWith("/learn/")
-    ) {
-      navigate(`/algorithms/${algorithmId}`, { replace: true });
-    } else {
-      setSearchParams({ algorithm: algorithmId }, { replace: true });
+    if (tokens.length < 2 || tokens.length > 100) {
+      setCustomArrayError("Enter between 2 and 100 numbers separated by commas or spaces.");
+      return;
     }
+
+    const parsed = tokens.map(Number);
+    if (parsed.some((n) => !Number.isFinite(n) || n <= 0 || n > 999)) {
+      setCustomArrayError("All values must be positive numbers between 1 and 999.");
+      return;
+    }
+
+    setCustomArrayError("");
+    setSearchError("");
+    setSteps([]);
+    setCurrentStep(0);
+    setArraySize(parsed.length);
+    setBaseArray(parsed);
   };
+
+  const hasStarted = steps.length > 0 && currentStep < steps.length;
+  const canStepForward = steps.length === 0 || currentStep < steps.length;
+  const canStepBack = steps.length > 0 && currentStep > 0;
+
+  useEffect(() => {
+    if (!isArrayAlgo) return;
+    const onKeyDown = (e) => {
+      const tag = e.target?.tagName;
+      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || e.target?.isContentEditable) {
+        return;
+      }
+      if (e.code === "Space") {
+        e.preventDefault();
+        if (hasStarted) handlePauseResume();
+        else handleStart();
+      } else if (e.code === "ArrowRight") {
+        e.preventDefault();
+        handleStepForward();
+      } else if (e.code === "ArrowLeft") {
+        e.preventDefault();
+        handleStepBack();
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  });
 
   return (
-    <div className="app">
-      <div className="main-layout">
-        <Sidebar
-          selectedAlgorithm={selectedAlgorithm}
-          onSelectAlgorithm={handleSelectAlgorithm}
-        />
-
-        <main className="visualizer">
-          <div className="visualizer-header">
+    <main className="visualizer">
+      <div className="visualizer-header">
             <div>
               <h2>{currentAlgorithm.name}</h2>
               <p>{currentAlgorithm.category}</p>
             </div>
 
-            {isArrayAlgo && <SpeedControl speed={speed} onSpeedChange={setSpeed} />}
+            <SpeedControl speed={speed} onSpeedChange={setSpeed} />
           </div>
 
           {isArrayAlgo ? (
@@ -215,16 +221,16 @@ function AlgorithmStudioInner({ initialAlgorithm }) {
               <div className="visualizer-workspace">
                 <div className="visualizer-area">
                   <ArrayBars
-                    array={array}
-                    activeIndices={activeIndices}
-                    sortedIndices={sortedIndices}
-                    pivotIndex={pivotIndex}
-                    foundIndex={foundIndex}
-                    minimumIndex={minimumIndex}
-                    searchRange={searchRange}
-                    searchMiddle={searchMiddle}
-                    searchLeft={searchLeft}
-                    searchRight={searchRight}
+                    array={visual.array}
+                    activeIndices={visual.activeIndices}
+                    sortedIndices={visual.sortedIndices}
+                    pivotIndex={visual.pivotIndex}
+                    foundIndex={visual.foundIndex}
+                    minimumIndex={visual.minimumIndex}
+                    searchRange={visual.searchRange}
+                    searchMiddle={visual.searchMiddle}
+                    searchLeft={visual.searchLeft}
+                    searchRight={visual.searchRight}
                   />
                 </div>
 
@@ -232,6 +238,18 @@ function AlgorithmStudioInner({ initialAlgorithm }) {
                   algorithmId={selectedAlgorithm}
                   step={currentStep > 0 ? steps[currentStep - 1] : null}
                 />
+              </div>
+
+              <div className="algo-metrics-bar">
+                <span>
+                  Comparisons: <strong>{visual.comparisons}</strong>
+                </span>
+                <span>
+                  Swaps / Writes: <strong>{visual.swaps}</strong>
+                </span>
+                <span>
+                  Array Length: <strong>{baseArray.length}</strong>
+                </span>
               </div>
 
               <AnimationStatus
@@ -252,9 +270,26 @@ function AlgorithmStudioInner({ initialAlgorithm }) {
                 arraySize={arraySize}
                 onArraySizeChange={handleArraySizeChange}
                 onGenerate={handleGenerate}
+                onPreset={handlePreset}
                 onStart={handleStart}
+                onPauseResume={handlePauseResume}
+                onStepBack={handleStepBack}
+                onStepForward={handleStepForward}
+                onScrub={handleScrub}
                 onReset={handleGenerate}
                 isRunning={isRunning}
+                hasStarted={hasStarted}
+                canStepBack={canStepBack}
+                canStepForward={canStepForward}
+                currentStep={currentStep}
+                totalSteps={steps.length}
+                customArrayText={customArrayText}
+                onCustomArrayChange={(val) => {
+                  setCustomArrayText(val);
+                  if (customArrayError) setCustomArrayError("");
+                }}
+                onApplyCustomArray={handleApplyCustomArray}
+                customArrayError={customArrayError}
               />
 
               {currentAlgorithm.category === "Searching" && (
@@ -275,6 +310,21 @@ function AlgorithmStudioInner({ initialAlgorithm }) {
                 </>
               )}
 
+              {selectedAlgorithm === "quickSelect" && (
+                <div className="search-target">
+                  <label htmlFor="quickselect-k">k-th Index (0..{baseArray.length - 1})</label>
+                  <input
+                    id="quickselect-k"
+                    type="number"
+                    min="0"
+                    max={Math.max(0, baseArray.length - 1)}
+                    value={kIndex}
+                    onChange={(e) => setKIndex(e.target.value)}
+                    disabled={isRunning}
+                  />
+                </div>
+              )}
+
               <AnimationLegend />
             </>
           ) : (
@@ -282,6 +332,7 @@ function AlgorithmStudioInner({ initialAlgorithm }) {
               <AlgoStudioVisualizer
                 key={selectedAlgorithm}
                 algorithm={currentAlgorithm}
+                speed={speed}
                 onStep={setSpecialStep}
               />
               <CodePanel
@@ -371,14 +422,14 @@ function AlgorithmStudioInner({ initialAlgorithm }) {
             </div>
           )}
         </main>
-      </div>
-    </div>
   );
 }
 
 function AlgorithmStudio() {
   const { algorithmId } = useParams();
-  const [searchParams] = useSearchParams();
+  const [searchParams, setSearchParams] = useSearchParams();
+  const navigate = useNavigate();
+  const location = useLocation();
   const queryAlgorithm = searchParams.get("algorithm");
 
   const resolvedId =
@@ -386,7 +437,29 @@ function AlgorithmStudio() {
     (queryAlgorithm && algorithms[queryAlgorithm] && queryAlgorithm) ||
     "bubbleSort";
 
-  return <AlgorithmStudioInner key={resolvedId} initialAlgorithm={resolvedId} />;
+  const handleSelectAlgorithm = (nextId) => {
+    if (nextId === resolvedId) return;
+    if (
+      location.pathname.startsWith("/algorithms/") ||
+      location.pathname.startsWith("/learn/")
+    ) {
+      navigate(`/algorithms/${nextId}`, { replace: true });
+    } else {
+      setSearchParams({ algorithm: nextId }, { replace: true });
+    }
+  };
+
+  return (
+    <div className="app">
+      <div className="main-layout">
+        <Sidebar
+          selectedAlgorithm={resolvedId}
+          onSelectAlgorithm={handleSelectAlgorithm}
+        />
+        <AlgorithmStudioInner key={resolvedId} initialAlgorithm={resolvedId} />
+      </div>
+    </div>
+  );
 }
 
 export default AlgorithmStudio;

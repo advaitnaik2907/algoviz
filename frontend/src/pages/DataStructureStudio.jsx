@@ -7,6 +7,7 @@ import TreeDsVisualizer from "../components/visualizers/TreeDsVisualizer";
 import GraphDsVisualizer from "../components/visualizers/GraphDsVisualizer";
 import SpecialDsVisualizer from "../components/visualizers/SpecialDsVisualizer";
 import { dataStructures } from "../data/dataStructures";
+import "./AlgorithmLearnPage.css";
 import "./DataStructureStudio.css";
 
 function StudioBody({ topic }) {

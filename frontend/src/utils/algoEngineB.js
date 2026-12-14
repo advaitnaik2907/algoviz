@@ -4,7 +4,7 @@ import { SAMPLE_EDGES, SAMPLE_NODES } from "./specialEngine";
 // ENGINES: WEIGHTED/FLOW GRAPHS, BACKTRACKING, A*, GEOMETRY
 // =========================================================
 
-export function createAlgoBInitialState(id) {
+export function createAlgoBInitialState(id, custom = {}) {
   if (id === "floydWarshall") {
     const INF = "∞";
     return {
@@ -21,10 +21,15 @@ export function createAlgoBInitialState(id) {
   }
 
   if (["dijkstra", "bellmanFord", "kruskal", "prim", "tarjanScc", "edmondsKarp"].includes(id)) {
+    const startNode = Math.max(0, Math.min(Number(custom.startNode) || 0, SAMPLE_NODES.length - 1));
+    const edges = custom.edges?.length ? custom.edges : SAMPLE_EDGES;
+    const dist = Array(SAMPLE_NODES.length).fill("∞");
+    dist[startNode] = 0;
     return {
       nodes: SAMPLE_NODES,
-      edges: SAMPLE_EDGES,
-      dist: [0, "∞", "∞", "∞", "∞", "∞"],
+      edges,
+      startNode,
+      dist,
       settled: [],
       mstEdges: [],
       activeNode: null,
@@ -33,7 +38,8 @@ export function createAlgoBInitialState(id) {
   }
 
   if (id === "nQueens") {
-    return { size: 4, board: [-1, -1, -1, -1], activeRow: -1, activeCol: -1, solved: false };
+    const size = Math.max(4, Math.min(Number(custom.n) || 4, 7));
+    return { size, board: Array(size).fill(-1), activeRow: -1, activeCol: -1, solved: false };
   }
 
   if (id === "mazeSolver") {
@@ -112,8 +118,9 @@ export function createAlgoBInitialState(id) {
 export function buildAlgoBSteps(id, state) {
   if (id === "dijkstra" || id === "bellmanFord") {
     const n = state.nodes.length;
+    const startNode = state.startNode ?? 0;
     const dist = Array(n).fill(Infinity);
-    dist[0] = 0;
+    dist[startNode] = 0;
     const settled = [];
     const steps = [];
 
@@ -216,7 +223,8 @@ export function buildAlgoBSteps(id, state) {
 
   if (id === "prim") {
     const n = state.nodes.length;
-    const vis = new Set([0]);
+    const startNode = state.startNode ?? 0;
+    const vis = new Set([startNode]);
     const mstEdges = [];
     const steps = [];
     while (vis.size < n) {
@@ -252,8 +260,8 @@ export function buildAlgoBSteps(id, state) {
   }
 
   if (id === "nQueens") {
-    const N = 4;
-    const board = [-1, -1, -1, -1];
+    const N = state.size || 4;
+    const board = Array(N).fill(-1);
     const steps = [];
     const safe = (r, c) => {
       for (let pr = 0; pr < r; pr++) {
@@ -263,7 +271,7 @@ export function buildAlgoBSteps(id, state) {
     };
     const solve = (r) => {
       if (r === N) {
-        steps.push({ type: "found", state: { size: N, board: [...board], activeRow: -1, activeCol: -1, solved: true }, message: `Solved 4-Queens: [${board.join(", ")}]!` });
+        steps.push({ type: "found", state: { size: N, board: [...board], activeRow: -1, activeCol: -1, solved: true }, message: `Solved ${N}-Queens: [${board.join(", ")}]!` });
         return true;
       }
       for (let c = 0; c < N; c++) {

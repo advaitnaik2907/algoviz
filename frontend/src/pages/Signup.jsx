@@ -3,6 +3,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { API_BASE_URL } from "../config";
 import { extractErrorMessage } from "../utils/auth";
 import BrandLogo from "../components/BrandLogo";
+import "./Login.css";
 import "./Signup.css";
 
 function Signup() {

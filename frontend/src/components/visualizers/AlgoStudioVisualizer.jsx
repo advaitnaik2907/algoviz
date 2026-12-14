@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { buildAlgoASteps, createAlgoAInitialState } from "../../utils/algoEngineA";
 import { buildAlgoBSteps, createAlgoBInitialState } from "../../utils/algoEngineB";
+import { SAMPLE_EDGES, SAMPLE_NODES } from "../../utils/specialEngine";
 
 const ENGINE_B_IDS = new Set([
   "dijkstra",
@@ -18,21 +19,92 @@ const ENGINE_B_IDS = new Set([
   "lineSweep",
 ]);
 
-function makeInitial(id) {
-  return ENGINE_B_IDS.has(id) ? createAlgoBInitialState(id) : createAlgoAInitialState(id);
+function makeInitial(id, custom = {}) {
+  return ENGINE_B_IDS.has(id)
+    ? createAlgoBInitialState(id, custom)
+    : createAlgoAInitialState(id, custom);
 }
 
-function AlgoStudioVisualizer({ algorithm, onStep }) {
+function parseIntList(str) {
+  return str
+    .split(/[\s,]+/)
+    .map((s) => s.trim())
+    .filter(Boolean)
+    .map(Number)
+    .filter((n) => Number.isFinite(n));
+}
+
+function AlgoStudioVisualizer({ algorithm, speed = 420, onStep }) {
+  const [arrInput, setArrInput] = useState(
+    algorithm.id === "kadane"
+      ? "-2, 1, -3, 4, -1, 2, 1, -5, 4"
+      : algorithm.id === "coinChange"
+        ? "1, 3, 4"
+        : "10, 9, 2, 5, 3, 7, 101, 18"
+  );
+  const [amountInput, setAmountInput] = useState("6");
+  const [textInput, setTextInput] = useState(
+    algorithm.id === "kmp"
+      ? "ABABDABACDABABCABAB"
+      : algorithm.id === "rabinKarp"
+        ? "GEEKSFORGEEKS"
+        : algorithm.id === "zAlgorithm"
+          ? "abacaba"
+          : algorithm.id === "manacher"
+            ? "babad"
+            : algorithm.id === "lcs"
+              ? "ABCBD"
+              : "CAT"
+  );
+  const [patInput, setPatInput] = useState(
+    algorithm.id === "kmp"
+      ? "ABABCABAB"
+      : algorithm.id === "rabinKarp"
+        ? "GEEK"
+        : algorithm.id === "zAlgorithm"
+          ? "aba"
+          : algorithm.id === "lcs"
+            ? "BDCAB"
+            : "CUTS"
+  );
+  const [sizeN, setSizeN] = useState(algorithm.id === "nQueens" ? "4" : "30");
+  const [gcdA, setGcdA] = useState("252");
+  const [gcdB, setGcdB] = useState("105");
+  const [bitNum, setBitNum] = useState("42");
+  const [startNode, setStartNode] = useState("0");
+  const [edgeU, setEdgeU] = useState("0");
+  const [edgeV, setEdgeV] = useState("5");
+  const [edgeW, setEdgeW] = useState("2");
+  const [customEdges, setCustomEdges] = useState(SAMPLE_EDGES);
+
+  const buildCustomObj = (overrides = {}) => {
+    const parsedArr = parseIntList(arrInput).slice(0, 12);
+    return {
+      arr: parsedArr,
+      coins: parsedArr.filter((n) => n > 0),
+      amount: amountInput,
+      strA: textInput,
+      strB: patInput,
+      text: textInput,
+      pat: patInput,
+      n: sizeN,
+      a: gcdA,
+      b: gcdB,
+      num: bitNum,
+      startNode,
+      edges: customEdges,
+      ...overrides,
+    };
+  };
+
+  const [baseState, setBaseState] = useState(() => makeInitial(algorithm.id));
   const [state, setState] = useState(() => makeInitial(algorithm.id));
   const [steps, setSteps] = useState([]);
   const [stepIdx, setStepIdx] = useState(0);
   const [isAnimating, setIsAnimating] = useState(false);
   const [statusMessage, setStatusMessage] = useState(
-    `Ready — click Run to animate ${algorithm.name}.`
+    `Ready — customize inputs or click Run to animate ${algorithm.name}.`
   );
-  const [gcdA, setGcdA] = useState("252");
-  const [gcdB, setGcdB] = useState("105");
-  const [bitNum, setBitNum] = useState("42");
 
   useEffect(() => {
     if (!isAnimating || stepIdx >= steps.length) return;
@@ -45,13 +117,13 @@ function AlgoStudioVisualizer({ algorithm, onStep }) {
       const next = stepIdx + 1;
       setStepIdx(next);
       if (next >= steps.length) setIsAnimating(false);
-    }, 420);
+    }, speed);
     return () => clearTimeout(timer);
-  }, [isAnimating, stepIdx, steps, onStep]);
+  }, [isAnimating, stepIdx, steps, speed, onStep]);
 
-  const handleRun = () => {
-    if (isAnimating) return;
-    const fresh = makeInitial(algorithm.id);
+  const prepareSteps = (overrides = {}) => {
+    const fresh = makeInitial(algorithm.id, buildCustomObj(overrides));
+    setBaseState(fresh);
     setState(fresh);
     const arg =
       algorithm.id === "euclideanGcd"
@@ -62,26 +134,192 @@ function AlgoStudioVisualizer({ algorithm, onStep }) {
     const generated = ENGINE_B_IDS.has(algorithm.id)
       ? buildAlgoBSteps(algorithm.id, fresh)
       : buildAlgoASteps(algorithm.id, fresh, arg);
+    return { fresh, generated };
+  };
 
+  const handleRun = () => {
+    if (isAnimating) return;
+    const { generated } = prepareSteps();
     if (!generated.length) return;
     setSteps(generated);
     setStepIdx(0);
     setIsAnimating(true);
   };
 
+  const handlePauseResume = () => {
+    if (!steps.length) return;
+    if (stepIdx >= steps.length) {
+      setState(baseState);
+      setStepIdx(0);
+      setIsAnimating(true);
+      return;
+    }
+    setIsAnimating((prev) => !prev);
+  };
+
+  const handleStepForward = () => {
+    if (isAnimating) return;
+    if (!steps.length) {
+      const { generated } = prepareSteps();
+      if (!generated.length) return;
+      setSteps(generated);
+      setState(generated[0].state);
+      setStatusMessage(generated[0].message);
+      onStep(generated[0]);
+      setStepIdx(1);
+      return;
+    }
+    if (stepIdx < steps.length) {
+      const cur = steps[stepIdx];
+      setState(cur.state);
+      setStatusMessage(cur.message);
+      onStep(cur);
+      setStepIdx((prev) => prev + 1);
+    }
+  };
+
+  const handleStepBack = () => {
+    if (isAnimating || stepIdx <= 0) return;
+    const prevCount = stepIdx - 1;
+    setStepIdx(prevCount);
+    if (prevCount === 0) {
+      setState(baseState);
+      setStatusMessage(`Ready — ${algorithm.name} reset to initial step.`);
+      onStep(null);
+    } else {
+      const prevStep = steps[prevCount - 1];
+      setState(prevStep.state);
+      setStatusMessage(prevStep.message);
+      onStep(prevStep);
+    }
+  };
+
   const handleReset = () => {
     setIsAnimating(false);
     setSteps([]);
     setStepIdx(0);
-    setState(makeInitial(algorithm.id));
+    const fresh = makeInitial(algorithm.id, buildCustomObj());
+    setBaseState(fresh);
+    setState(fresh);
     setStatusMessage(`Reset ${algorithm.name}.`);
     onStep(null);
   };
 
+  const handleAddGraphEdge = () => {
+    if (isAnimating) return;
+    const u = Math.max(0, Math.min(Number(edgeU) || 0, SAMPLE_NODES.length - 1));
+    const v = Math.max(0, Math.min(Number(edgeV) || 0, SAMPLE_NODES.length - 1));
+    const w = Math.max(-9, Math.min(Number(edgeW) || 1, 20));
+    if (u === v) return;
+    const nextEdges = [
+      ...customEdges.filter(([a, b]) => !(a === u && b === v) && !(a === v && b === u)),
+      [u, v, w],
+    ];
+    setCustomEdges(nextEdges);
+    const fresh = makeInitial(algorithm.id, buildCustomObj({ edges: nextEdges }));
+    setBaseState(fresh);
+    setState(fresh);
+    setSteps([]);
+    setStepIdx(0);
+    setStatusMessage(`Added edge (${SAMPLE_NODES[u].label} - ${SAMPLE_NODES[v].label}, w=${w}).`);
+  };
+
+  const handleScrub = (targetIdx) => {
+    if (isAnimating || !steps.length) return;
+    const clamped = Math.max(0, Math.min(targetIdx, steps.length));
+    setStepIdx(clamped);
+    if (clamped === 0) {
+      setState(baseState);
+      setStatusMessage(`Ready — ${algorithm.name} at step 0.`);
+      onStep(null);
+    } else {
+      const targetStep = steps[clamped - 1];
+      setState(targetStep.state);
+      setStatusMessage(targetStep.message);
+      onStep(targetStep);
+    }
+  };
+
+  useEffect(() => {
+    const onKeyDown = (e) => {
+      const tag = e.target?.tagName;
+      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || e.target?.isContentEditable) {
+        return;
+      }
+      if (e.code === "Space") {
+        e.preventDefault();
+        if (steps.length > 0 && stepIdx < steps.length) handlePauseResume();
+        else handleRun();
+      } else if (e.code === "ArrowRight") {
+        e.preventDefault();
+        handleStepForward();
+      } else if (e.code === "ArrowLeft") {
+        e.preventDefault();
+        handleStepBack();
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  });
+
+  const isGraphWithCustomEdges = ["dijkstra", "bellmanFord", "kruskal", "prim"].includes(algorithm.id);
+  const hasStarted = steps.length > 0 && stepIdx < steps.length;
+
   return (
     <div className="ds-visualizer-card">
       <div className="ds-controls-bar">
-        <div className="ds-input-group">
+        <div className="ds-input-group ds-input-wrap">
+          {(algorithm.id === "kadane" || algorithm.id === "lis" || algorithm.id === "coinChange") && (
+            <input
+              type="text"
+              className="ds-wide-input"
+              value={arrInput}
+              onChange={(e) => setArrInput(e.target.value)}
+              placeholder={algorithm.id === "coinChange" ? "Coins e.g. 1, 3, 4" : "Array e.g. 10, 9, 2, 5"}
+              disabled={isAnimating}
+            />
+          )}
+          {(algorithm.id === "coinChange" || algorithm.id === "knapsack01") && (
+            <input
+              type="number"
+              className="ds-index-input"
+              value={amountInput}
+              onChange={(e) => setAmountInput(e.target.value)}
+              placeholder={algorithm.id === "knapsack01" ? "Cap W" : "Amount"}
+              disabled={isAnimating}
+            />
+          )}
+          {["kmp", "rabinKarp", "zAlgorithm", "manacher", "lcs", "editDistance"].includes(algorithm.id) && (
+            <input
+              type="text"
+              className="ds-wide-input"
+              value={textInput}
+              onChange={(e) => setTextInput(e.target.value)}
+              placeholder={algorithm.id === "lcs" || algorithm.id === "editDistance" ? "String A" : "Text"}
+              disabled={isAnimating}
+            />
+          )}
+          {["kmp", "rabinKarp", "zAlgorithm", "lcs", "editDistance"].includes(algorithm.id) && (
+            <input
+              type="text"
+              value={patInput}
+              onChange={(e) => setPatInput(e.target.value)}
+              placeholder={algorithm.id === "lcs" || algorithm.id === "editDistance" ? "String B" : "Pattern"}
+              disabled={isAnimating}
+            />
+          )}
+          {(algorithm.id === "sieve" || algorithm.id === "nQueens") && (
+            <input
+              type="number"
+              className="ds-index-input"
+              min={algorithm.id === "nQueens" ? "4" : "5"}
+              max={algorithm.id === "nQueens" ? "7" : "60"}
+              value={sizeN}
+              onChange={(e) => setSizeN(e.target.value)}
+              placeholder="N"
+              disabled={isAnimating}
+            />
+          )}
           {algorithm.id === "euclideanGcd" && (
             <>
               <input type="number" className="ds-index-input" value={gcdA} onChange={(e) => setGcdA(e.target.value)} disabled={isAnimating} />
@@ -91,11 +329,54 @@ function AlgoStudioVisualizer({ algorithm, onStep }) {
           {algorithm.id === "bitManipulation" && (
             <input type="number" className="ds-index-input" value={bitNum} onChange={(e) => setBitNum(e.target.value)} disabled={isAnimating} />
           )}
+          {isGraphWithCustomEdges && (
+            <>
+              {algorithm.id !== "kruskal" && (
+                <select
+                  className="ds-select"
+                  value={startNode}
+                  disabled={isAnimating}
+                  onChange={(e) => setStartNode(e.target.value)}
+                  aria-label="Start vertex"
+                >
+                  {SAMPLE_NODES.map((n) => (
+                    <option key={n.id} value={n.id}>Start: {n.label}</option>
+                  ))}
+                </select>
+              )}
+              <input type="number" className="ds-index-input" value={edgeU} onChange={(e) => setEdgeU(e.target.value)} placeholder="u (0-5)" disabled={isAnimating} />
+              <input type="number" className="ds-index-input" value={edgeV} onChange={(e) => setEdgeV(e.target.value)} placeholder="v (0-5)" disabled={isAnimating} />
+              <input type="number" className="ds-index-input" value={edgeW} onChange={(e) => setEdgeW(e.target.value)} placeholder="w" disabled={isAnimating} />
+              <button type="button" className="ds-btn-secondary" onClick={handleAddGraphEdge} disabled={isAnimating}>
+                + Edge
+              </button>
+            </>
+          )}
         </div>
 
         <div className="ds-op-buttons">
-          <button className="ds-btn-primary" onClick={handleRun} disabled={isAnimating}>
-            ▶ Run {algorithm.name}
+          {!hasStarted ? (
+            <button className="ds-btn-primary" onClick={handleRun} disabled={isAnimating}>
+              ▶ Run
+            </button>
+          ) : (
+            <button className="ds-btn-primary" onClick={handlePauseResume}>
+              {isAnimating ? "⏸ Pause" : "▶ Resume"}
+            </button>
+          )}
+          <button
+            className="ds-btn-secondary"
+            onClick={handleStepBack}
+            disabled={isAnimating || stepIdx <= 0}
+          >
+            ⏮ Step
+          </button>
+          <button
+            className="ds-btn-secondary"
+            onClick={handleStepForward}
+            disabled={isAnimating || (steps.length > 0 && stepIdx >= steps.length)}
+          >
+            Step ⏭
           </button>
           <button className="ds-btn-ghost" onClick={handleReset} disabled={isAnimating}>
             ↻ Reset
@@ -457,6 +738,25 @@ function AlgoStudioVisualizer({ algorithm, onStep }) {
           </svg>
         )}
       </div>
+
+      {steps.length > 0 && (
+        <div className="step-scrubber-row">
+          <label htmlFor="algo-step-scrubber">
+            Timeline: <strong>{stepIdx} / {steps.length}</strong>
+          </label>
+          <input
+            id="algo-step-scrubber"
+            type="range"
+            min="0"
+            max={steps.length}
+            value={stepIdx}
+            onChange={(e) => handleScrub(Number(e.target.value))}
+            disabled={isAnimating}
+            aria-label="Scrub algorithm timeline"
+          />
+          <span className="shortcut-hint">Space: Play/Pause · ← / →: Step</span>
+        </div>
+      )}
 
       <div className="ds-status-bar">
         <span>{statusMessage}</span>

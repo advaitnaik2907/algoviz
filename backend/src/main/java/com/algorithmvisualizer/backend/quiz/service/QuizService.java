@@ -1,9 +1,11 @@
 package com.algorithmvisualizer.backend.quiz.service;
 
 import java.time.LocalDateTime;
+import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.stream.Collectors;
 
@@ -12,6 +14,7 @@ import org.springframework.stereotype.Service;
 import com.algorithmvisualizer.backend.entity.User;
 import com.algorithmvisualizer.backend.exception.ResourceNotFoundException;
 import com.algorithmvisualizer.backend.quiz.dto.QuestionResponse;
+import com.algorithmvisualizer.backend.quiz.dto.QuestionReviewResponse;
 import com.algorithmvisualizer.backend.quiz.dto.QuizAttemptResponse;
 import com.algorithmvisualizer.backend.quiz.dto.QuizLibraryResponse;
 import com.algorithmvisualizer.backend.quiz.dto.QuizResponse;
@@ -145,18 +148,33 @@ public class QuizService {
                         : Map.of();
 
         int score = 0;
+        List<QuestionReviewResponse> breakdown = new ArrayList<>();
 
         for (Question question : questions) {
 
-            String selectedAnswer =
-                    answers.get(question.getId());
+            String rawSelected = answers.get(question.getId());
+            String normalizedSelected = rawSelected == null
+                    ? ""
+                    : rawSelected.trim().toUpperCase(Locale.ROOT);
+            String normalizedCorrect = question.getCorrectAnswer() == null
+                    ? ""
+                    : question.getCorrectAnswer().trim().toUpperCase(Locale.ROOT);
 
-            if (selectedAnswer != null &&
-                    selectedAnswer.trim().equalsIgnoreCase(
-                            question.getCorrectAnswer())) {
+            boolean isCorrect = !normalizedSelected.isEmpty()
+                    && normalizedSelected.equals(normalizedCorrect);
 
+            if (isCorrect) {
                 score++;
             }
+
+            breakdown.add(new QuestionReviewResponse(
+                    question.getId(),
+                    question.getQuestion(),
+                    normalizedSelected,
+                    normalizedCorrect,
+                    resolveOptionText(question, normalizedSelected),
+                    resolveOptionText(question, normalizedCorrect),
+                    isCorrect));
         }
 
         int totalQuestions = questions.size();
@@ -180,7 +198,18 @@ public class QuizService {
         return new QuizResultResponse(
                 score,
                 totalQuestions,
-                percentage);
+                percentage,
+                breakdown);
+    }
+
+    private String resolveOptionText(Question question, String optionLetter) {
+        return switch (optionLetter) {
+            case "A" -> question.getOptionA();
+            case "B" -> question.getOptionB();
+            case "C" -> question.getOptionC();
+            case "D" -> question.getOptionD();
+            default -> "";
+        };
     }
 
     public List<QuizAttemptResponse> getUserAttemptHistory(

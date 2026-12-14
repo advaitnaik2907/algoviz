@@ -283,7 +283,7 @@
     background: #0a0a0a;
     color: #b5bccb;
     cursor: pointer;
-    transition: all 0.2s ease;
+    transition: border-color 0.2s ease, color 0.2s ease;
 }
 
 .quiz-back-btn:hover {
@@ -384,7 +384,7 @@
     color: #dce0e8;
     text-align: left;
     cursor: pointer;
-    transition: all 0.2s ease;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
 }
 
 .quiz-option:hover {
@@ -449,7 +449,7 @@
     font-size: 14px;
     font-weight: 600;
     cursor: pointer;
-    transition: all 0.2s ease;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 }
 
 .quiz-primary-btn {
@@ -459,7 +459,7 @@
 }
 
 .quiz-primary-btn:hover {
-    background: #6874ef;
+    background: #3b45a3;
 }
 
 .quiz-secondary-btn {
@@ -792,4 +792,94 @@
     .result-actions button {
         width: 100%;
     }
+}
+
+
+.quiz-review-section {
+    margin-top: 32px;
+    padding-top: 24px;
+    border-top: 1px solid #262626;
+    text-align: left;
+}
+
+.quiz-review-section h3 {
+    margin: 0 0 16px;
+    font-size: 18px;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.quiz-review-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.quiz-review-item {
+    padding: 16px;
+    border-radius: 12px;
+    background: #000000;
+    border: 1px solid #262626;
+}
+
+.quiz-review-item.correct {
+    border-color: rgba(34, 197, 94, 0.35);
+}
+
+.quiz-review-item.incorrect {
+    border-color: rgba(239, 68, 68, 0.4);
+}
+
+.quiz-review-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.quiz-review-num {
+    font-size: 12px;
+    font-weight: 700;
+    color: #a3a3a3;
+}
+
+.quiz-review-badge {
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.quiz-review-badge.correct {
+    background: rgba(34, 197, 94, 0.16);
+    color: #86efac;
+}
+
+.quiz-review-badge.incorrect {
+    background: rgba(239, 68, 68, 0.16);
+    color: #fca5a5;
+}
+
+.quiz-review-question {
+    margin: 0 0 10px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #ffffff;
+    line-height: 1.5;
+}
+
+.quiz-review-answers {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    font-size: 13px;
+    color: #e5e5e5;
+}
+
+.quiz-review-answers span {
+    color: #a3a3a3;
+}
+
+.quiz-review-correct-line strong {
+    color: #86efac;
 }

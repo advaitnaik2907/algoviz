@@ -1,0 +1,475 @@
+.ba-page {
+  min-height: calc(100vh - 72px);
+  background: #000000;
+  color: #ffffff;
+  padding: 36px 24px 56px;
+}
+
+.ba-container {
+  max-width: 1360px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+/* =========================================================
+   HEADER
+========================================================= */
+
+.ba-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.ba-eyebrow {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+  color: #7c88ff;
+  margin-bottom: 8px;
+}
+
+.ba-header h1 {
+  margin: 0 0 8px;
+  font-size: 32px;
+  line-height: 1.15;
+}
+
+.ba-header p {
+  margin: 0;
+  color: #a3a3a3;
+  font-size: 15px;
+  max-width: 680px;
+  line-height: 1.5;
+}
+
+.ba-streak-card {
+  background: #0a0a0a;
+  border: 1px solid #1f1f1f;
+  border-radius: 14px;
+  padding: 14px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  min-width: 156px;
+}
+
+.ba-streak-label {
+  font-size: 12px;
+  color: #a3a3a3;
+}
+
+.ba-streak-value {
+  font-size: 28px;
+  line-height: 1.2;
+  color: #ffffff;
+}
+
+.ba-streak-sub {
+  font-size: 12px;
+  color: #7c88ff;
+}
+
+/* =========================================================
+   TOOLBAR
+========================================================= */
+
+.ba-toolbar {
+  background: #0a0a0a;
+  border: 1px solid #1a1a1a;
+  border-radius: 14px;
+  padding: 18px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.ba-toolbar-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ba-toolbar-label {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: #8a8a8a;
+}
+
+.ba-preset-pills {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.ba-pill {
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid #262626;
+  background: #121212;
+  color: #d4d4d4;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.ba-pill:hover:not(:disabled) {
+  border-color: #4d58c4;
+  color: #ffffff;
+}
+
+.ba-pill.active {
+  background: #2c3480;
+  border-color: #5b67e0;
+  color: #ffffff;
+}
+
+.ba-pill:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.ba-toolbar-sliders {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  flex-wrap: wrap;
+}
+
+.ba-slider {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+  color: #bdbdbd;
+  min-width: 150px;
+}
+
+.ba-slider input[type="range"] {
+  accent-color: #5b67e0;
+  cursor: pointer;
+}
+
+.ba-toolbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.ba-btn {
+  padding: 10px 16px;
+  border-radius: 9px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: background 0.2s ease, border-color 0.2s ease, opacity 0.2s ease;
+}
+
+.ba-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.ba-btn-primary {
+  background: #2c3480;
+  border-color: #4d58c4;
+  color: #ffffff;
+}
+
+.ba-btn-primary:hover:not(:disabled) {
+  background: #3943a0;
+}
+
+.ba-btn-secondary {
+  background: #141414;
+  border-color: #2b2b2b;
+  color: #e5e5e5;
+}
+
+.ba-btn-secondary:hover:not(:disabled) {
+  border-color: #4d58c4;
+  background: #1b1b1b;
+}
+
+.ba-btn-warning {
+  background: #92400e;
+  border-color: #d97706;
+  color: #ffffff;
+}
+
+.ba-btn-warning:hover:not(:disabled) {
+  background: #b45309;
+}
+
+/* =========================================================
+   WINNER BANNER
+========================================================= */
+
+.ba-result-banner {
+  background: linear-gradient(135deg, rgba(44, 52, 128, 0.35), rgba(16, 185, 129, 0.16));
+  border: 1px solid #4d58c4;
+  border-radius: 14px;
+  padding: 18px 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.ba-result-badge {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: #34d399;
+  margin-bottom: 4px;
+}
+
+.ba-result-left h2 {
+  margin: 0 0 4px;
+  font-size: 22px;
+}
+
+.ba-result-left p {
+  margin: 0;
+  color: #d4d4d4;
+  font-size: 14px;
+}
+
+.ba-result-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* =========================================================
+   ARENA SPLIT GRID
+========================================================= */
+
+.ba-arena-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.ba-fighter-card {
+  background: #0a0a0a;
+  border: 1px solid #1b1b1b;
+  border-radius: 16px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.ba-fighter-card.is-winner {
+  border-color: #10b981;
+  box-shadow: 0 0 0 1px rgba(16, 185, 129, 0.28);
+}
+
+.ba-fighter-card.is-runner-up {
+  border-color: #262626;
+}
+
+.ba-fighter-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.ba-fighter-identity {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.ba-corner-tag {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.7px;
+  padding: 5px 8px;
+  border-radius: 6px;
+}
+
+.ba-corner-a {
+  background: rgba(77, 88, 196, 0.22);
+  color: #9ba5ff;
+  border: 1px solid rgba(77, 88, 196, 0.45);
+}
+
+.ba-corner-b {
+  background: rgba(168, 85, 247, 0.2);
+  color: #d8b4fe;
+  border: 1px solid rgba(168, 85, 247, 0.45);
+}
+
+.ba-algo-select {
+  background: #141414;
+  color: #ffffff;
+  border: 1px solid #2b2b2b;
+  border-radius: 8px;
+  padding: 7px 12px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.ba-algo-select:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.ba-fighter-badges {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ba-winner-pill {
+  background: rgba(16, 185, 129, 0.2);
+  border: 1px solid #10b981;
+  color: #34d399;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+  padding: 5px 10px;
+  border-radius: 999px;
+}
+
+.ba-done-pill {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid #333333;
+  color: #d4d4d4;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 5px 10px;
+  border-radius: 999px;
+}
+
+.ba-predict-btn {
+  padding: 6px 11px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  background: #141414;
+  border: 1px solid #2d2d2d;
+  color: #d4d4d4;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.ba-predict-btn:hover:not(:disabled) {
+  border-color: #f59e0b;
+  color: #fde68a;
+}
+
+.ba-predict-btn.is-selected {
+  background: rgba(245, 158, 11, 0.2);
+  border-color: #f59e0b;
+  color: #fde68a;
+}
+
+.ba-predict-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.ba-complexity-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 13px;
+  color: #a3a3a3;
+  flex-wrap: wrap;
+}
+
+.ba-complexity-row strong {
+  color: #ffffff;
+}
+
+.ba-progress-track {
+  width: 100%;
+  height: 6px;
+  background: #181818;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.ba-progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.12s linear;
+}
+
+.ba-fill-a {
+  background: #5b67e0;
+}
+
+.ba-fill-b {
+  background: #a855f7;
+}
+
+.ba-stage {
+  height: 270px;
+  background: #050505;
+  border: 1px solid #171717;
+  border-radius: 12px;
+  padding: 10px 8px 12px;
+  overflow: hidden;
+}
+
+.ba-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.ba-stat {
+  background: #111111;
+  border: 1px solid #1f1f1f;
+  border-radius: 10px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ba-stat span {
+  font-size: 11px;
+  color: #8f8f8f;
+}
+
+.ba-stat strong {
+  font-size: 16px;
+  color: #ffffff;
+}
+
+@media (max-width: 980px) {
+  .ba-arena-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .ba-stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

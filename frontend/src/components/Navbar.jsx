@@ -52,6 +52,13 @@ function Navbar() {
         </Link>
 
         <Link
+          to="/battle"
+          className={location.pathname === "/battle" ? "active" : ""}
+        >
+          Battle Arena
+        </Link>
+
+        <Link
           to="/quiz"
           className={location.pathname.startsWith("/quiz") ? "active" : ""}
         >

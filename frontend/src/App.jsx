@@ -13,6 +13,7 @@ const Signup = lazy(() => import("./pages/Signup"));
 const CatalogPage = lazy(() => import("./pages/CatalogPage"));
 const DataStructureStudio = lazy(() => import("./pages/DataStructureStudio"));
 const AlgorithmStudio = lazy(() => import("./pages/AlgorithmStudio"));
+const BattleArena = lazy(() => import("./pages/BattleArena"));
 const Dashboard = lazy(() => import("./pages/Dashboard/Dashboard"));
 const Quiz = lazy(() => import("./pages/Quiz"));
 const QuizHistory = lazy(() => import("./pages/QuizHistory"));
@@ -106,6 +107,14 @@ function App() {
             element={
               <AppLayout>
                 <AlgorithmStudio />
+              </AppLayout>
+            }
+          />
+          <Route
+            path="/battle"
+            element={
+              <AppLayout>
+                <BattleArena />
               </AppLayout>
             }
           />
